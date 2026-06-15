@@ -1,0 +1,649 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - FitZone Gym</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ProgramacionV.styles.css" asp-append-version="true" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <style>
+
+        /* ============================================================
+           VARIABLES — paleta índigo/violeta (igual que el login)
+        ============================================================ */
+        :root {
+            --primary:        #6366f1;
+            --primary-dark:   #4f46e5;
+            --primary-light:  #eef2ff;
+            --primary-glow:   rgba(99,102,241,0.35);
+            --accent:         #8b5cf6;
+            --dark:           #0f172a;
+            --dark2:          #1e293b;
+            --dark3:          #334155;
+            --mid:            #475569;
+            --muted:          #94a3b8;
+            --border:         rgba(255,255,255,0.12);
+            --border-light:   #e2e8f0;
+            --bg:             #0f172a;
+            --bg-card:        rgba(255,255,255,0.07);
+            --white:          #ffffff;
+            --success:        #10b981;
+            --danger:         #ef4444;
+            --radius-card:    22px;
+            --radius-btn:     14px;
+            --radius-input:   14px;
+            --shadow-card:    0 8px 32px rgba(0,0,0,0.35);
+            --shadow-glow:    0 8px 32px rgba(99,102,241,0.35);
+        }
+
+        * { font-family: 'Inter', sans-serif; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            color: #f1f5f9;
+        }
+
+        /* ============================================================
+           TOP BAR
+        ============================================================ */
+        .top-bar {
+            background: rgba(99,102,241,0.15);
+            border-bottom: 1px solid var(--border);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.76rem;
+            font-weight: 500;
+            padding: 6px 0;
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(10px);
+        }
+
+        .top-bar a { color: rgba(255,255,255,0.6); text-decoration: none; }
+        .top-bar a:hover { color: white; }
+
+        /* ============================================================
+           NAVBAR
+        ============================================================ */
+        .custom-navbar {
+            background: rgba(15,23,42,0.75);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 0;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+
+        .brand-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.3px;
+        }
+
+        .brand-tagline {
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255,255,255,0.65) !important;
+            font-weight: 500;
+            font-size: 0.875rem;
+            padding: 20px 14px !important;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            border-radius: 0;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link:focus {
+            color: white !important;
+            border-bottom-color: var(--primary);
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            background: #1e293b !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            border-radius: 18px !important;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.5) !important;
+            padding: 8px;
+            min-width: 230px;
+            margin-top: 4px !important;
+        }
+
+        .dropdown-item {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.7);
+            border-radius: 10px;
+            padding: 9px 14px;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(99,102,241,0.2);
+            color: white;
+        }
+
+        .dropdown-item i { color: var(--muted); }
+        .dropdown-item:hover i { color: var(--primary); }
+
+        .dropdown-divider {
+            border-color: rgba(255,255,255,0.08);
+            margin: 6px 4px;
+        }
+
+        .dropdown-section-label {
+            font-size: 0.67rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: rgba(255,255,255,0.3);
+            padding: 6px 14px 2px;
+            margin: 0;
+        }
+
+        .navbar-toggler {
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+        .navbar-toggler-icon { filter: invert(1); }
+
+        /* ============================================================
+           MAIN
+        ============================================================ */
+        main {
+            flex: 1;
+            padding-top: 30px;
+            padding-bottom: 48px;
+        }
+
+        /* ============================================================
+           CARDS — glass style
+        ============================================================ */
+        .modern-card {
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 28px 32px;
+            color: #f1f5f9;
+        }
+
+        .modern-card h2,
+        .modern-card h3,
+        .modern-card h4 { color: white; }
+
+        .modern-card .text-muted { color: rgba(255,255,255,0.45) !important; }
+
+        /* ============================================================
+           BOTONES
+        ============================================================ */
+        .btn-modern {
+            border-radius: var(--radius-btn);
+            padding: 10px 18px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .btn-modern:hover { transform: translateY(-1px); }
+
+        .btn-dark, .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent)) !important;
+            border: none !important;
+            color: white !important;
+            box-shadow: 0 4px 14px var(--primary-glow);
+        }
+
+        .btn-dark:hover, .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary)) !important;
+            box-shadow: var(--shadow-glow) !important;
+            color: white !important;
+        }
+
+        .btn-outline-secondary {
+            border-color: rgba(255,255,255,0.2) !important;
+            color: rgba(255,255,255,0.7) !important;
+        }
+
+        .btn-outline-secondary:hover {
+            background: rgba(255,255,255,0.08) !important;
+            color: white !important;
+            border-color: rgba(255,255,255,0.3) !important;
+        }
+
+        .btn-outline-dark {
+            border-color: rgba(255,255,255,0.2) !important;
+            color: rgba(255,255,255,0.75) !important;
+            background: transparent !important;
+        }
+
+        .btn-outline-dark:hover {
+            background: rgba(99,102,241,0.2) !important;
+            color: white !important;
+            border-color: var(--primary) !important;
+        }
+
+        .btn-outline-danger {
+            border-color: rgba(239,68,68,0.4) !important;
+            color: rgba(239,68,68,0.8) !important;
+        }
+
+        .btn-outline-danger:hover {
+            background: rgba(239,68,68,0.15) !important;
+            color: #fca5a5 !important;
+            border-color: var(--danger) !important;
+        }
+
+        /* ============================================================
+           INPUTS & FORMS
+        ============================================================ */
+        .form-control, .form-select {
+            background: rgba(255,255,255,0.07) !important;
+            border: 1px solid rgba(255,255,255,0.15) !important;
+            border-radius: var(--radius-input);
+            min-height: 46px;
+            font-size: 0.9rem;
+            color: white !important;
+            transition: all 0.2s;
+        }
+
+        .form-control::placeholder { color: rgba(255,255,255,0.35) !important; }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(255,255,255,0.1) !important;
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.25) !important;
+            color: white !important;
+        }
+
+        .form-select option {
+            background: #1e293b;
+            color: white;
+        }
+
+        .form-label {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 6px;
+        }
+
+        .form-text {
+            color: rgba(255,255,255,0.4) !important;
+            font-size: 0.78rem;
+        }
+
+        .form-text a { color: var(--primary) !important; }
+
+        /* ============================================================
+           TABLAS
+        ============================================================ */
+        .table {
+            color: rgba(255,255,255,0.85);
+            border-color: rgba(255,255,255,0.06);
+        }
+
+        .table thead th {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: rgba(255,255,255,0.4);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 14px;
+            background: transparent;
+        }
+
+        .table-light thead th {
+            background: rgba(255,255,255,0.04) !important;
+            color: rgba(255,255,255,0.4) !important;
+        }
+
+        .table tbody td {
+            padding: 12px 14px;
+            vertical-align: middle;
+            border-color: rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .table-hover tbody tr:hover {
+            background: rgba(99,102,241,0.08) !important;
+        }
+
+        .table-hover tbody tr:hover td { color: white; }
+
+        /* ============================================================
+           BADGES
+        ============================================================ */
+        .badge {
+            border-radius: 8px;
+            font-size: 0.71rem;
+            font-weight: 600;
+            padding: 4px 10px;
+        }
+
+        .bg-success {
+            background: rgba(16,185,129,0.2) !important;
+            color: #6ee7b7 !important;
+            border: 1px solid rgba(16,185,129,0.3);
+        }
+
+        .bg-secondary {
+            background: rgba(255,255,255,0.1) !important;
+            color: rgba(255,255,255,0.6) !important;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .bg-dark {
+            background: rgba(99,102,241,0.2) !important;
+            color: #a5b4fc !important;
+            border: 1px solid rgba(99,102,241,0.3);
+        }
+
+        .bg-warning {
+            background: rgba(234,179,8,0.15) !important;
+            color: #fde047 !important;
+            border: 1px solid rgba(234,179,8,0.25);
+        }
+
+        /* ============================================================
+           ALERTS
+        ============================================================ */
+        .alert-success {
+            background: rgba(16,185,129,0.12) !important;
+            border: 1px solid rgba(16,185,129,0.25) !important;
+            color: #6ee7b7 !important;
+            border-radius: 14px;
+        }
+
+        .alert-danger {
+            background: rgba(239,68,68,0.12) !important;
+            border: 1px solid rgba(239,68,68,0.25) !important;
+            color: #fca5a5 !important;
+            border-radius: 14px;
+        }
+
+        /* ============================================================
+           HR & BORDERS
+        ============================================================ */
+        hr { border-color: rgba(255,255,255,0.08) !important; }
+        .border-top { border-color: rgba(255,255,255,0.08) !important; }
+        .fw-semibold { color: white !important; }
+
+        /* ============================================================
+           FOOTER
+        ============================================================ */
+        footer {
+            background: rgba(15,23,42,0.8);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.35);
+            font-size: 0.82rem;
+        }
+
+        .footer-top {
+            padding: 36px 0 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .footer-brand {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 6px;
+        }
+
+        .footer-brand span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links { display: flex; gap: 6px; flex-wrap: wrap; }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.35);
+            text-decoration: none;
+            font-size: 0.82rem;
+            padding: 4px 10px;
+            border-radius: 8px;
+            transition: 0.15s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .footer-bottom { padding: 14px 0; text-align: center; }
+
+        /* ============================================================
+           TEXTO GENERAL
+        ============================================================ */
+        .text-danger { color: #fca5a5 !important; }
+        .text-muted  { color: rgba(255,255,255,0.4) !important; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.4); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span><i class="fa-solid fa-location-dot me-1"></i> Buenos Aires, Argentina</span>
+            <span>
+                <i class="fa-solid fa-clock me-1"></i> Lun–Vie 6:00–22:00
+                &nbsp;|&nbsp;
+                <i class="fa-solid fa-phone me-1"></i> +54 11 0000-0000
+            </span>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar navbar-expand-lg custom-navbar">
+            <div class="container">
+
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <div class="brand-icon">🏋️</div>
+                    <div class="brand-text">
+                        <span class="brand-name">FitZone</span>
+                        <span class="brand-tagline">Gym Management</span>
+                    </div>
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="fa-solid fa-house me-1"></i> Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Usuario" asp-action="Logout">
+                                <i class="fa-solid fa-right-from-bracket me-1"></i> Salir
+                            </a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#"
+                               role="button" data-bs-toggle="dropdown">
+                                <i class="fa-solid fa-dumbbell me-1"></i> Gimnasio
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+
+                                <li><p class="dropdown-section-label">USUARIOS</p></li>
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Usuario" asp-action="Lista">
+                                            <i class="fa-solid fa-shield-halved fa-fw"></i> Usuarios
+                                        </a>
+                                    </li>
+
+                                    <li><hr class="dropdown-divider" /></li>
+
+                                    <li><p class="dropdown-section-label">MIEMBROS</p></li>
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="MiembroGimnasio" asp-action="Index">
+                                        <i class="fa-solid fa-users fa-fw"></i> Miembros
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Membresia" asp-action="Index">
+                                        <i class="fa-solid fa-id-card fa-fw"></i> Membresías
+                                    </a>
+                                </li>
+
+                                <li><hr class="dropdown-divider" /></li>
+
+                                <li><p class="dropdown-section-label">CLASES</p></li>
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Profesor" asp-action="Index">
+                                        <i class="fa-solid fa-chalkboard-user fa-fw"></i> Profesores
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Actividad" asp-action="Index">
+                                        <i class="fa-solid fa-calendar-days fa-fw"></i> Actividades
+                                    </a>
+                                </li>
+
+                                <li><hr class="dropdown-divider" /></li>
+
+                                <li><p class="dropdown-section-label">GESTIÓN</p></li>
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Inscripcion" asp-action="Index">
+                                        <i class="fa-solid fa-clipboard-check fa-fw"></i> Inscripciones
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <div class="footer-brand">Fit<span>Zone</span> Gym</div>
+                        <div style="font-size:0.8rem; color:rgba(255,255,255,0.3);">
+                            Sistema de Gestión de Gimnasio
+                        </div>
+                    </div>
+                    <div class="col-md-5 mb-3 mb-md-0">
+                        <div class="footer-links">
+                            <a asp-controller="MiembroGimnasio" asp-action="Index">Miembros</a>
+                            <a asp-controller="Membresia"        asp-action="Index">Membresías</a>
+                            <a asp-controller="Profesor"         asp-action="Index">Profesores</a>
+                            <a asp-controller="Actividad"        asp-action="Index">Actividades</a>
+                            <a asp-controller="Inscripcion"      asp-action="Index">Inscripciones</a>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-md-end">
+                        <div style="color:rgba(255,255,255,0.35); font-size:0.8rem;">
+                            <i class="fa-solid fa-location-dot me-1"></i> Buenos Aires, Argentina
+                        </div>
+                        <div style="color:rgba(255,255,255,0.35); font-size:0.8rem; margin-top:3px;">
+                            <i class="fa-solid fa-clock me-1"></i> Lun–Vie 6:00–22:00
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                © 2026 FitZone Gym — Todos los derechos reservados
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

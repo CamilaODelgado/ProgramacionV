@@ -1,0 +1,65 @@
+﻿@model ProgramacionV.Models.MiembroGimnasioViewModel
+@{
+    ViewData["Title"] = "Nuevo Miembro";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="modern-card">
+            <div class="mb-4">
+                <h2 class="fw-bold mb-1">Nuevo Miembro</h2>
+                <p class="text-muted mb-0">El DNI funcionará como usuario de acceso al sistema.</p>
+            </div>
+            <hr class="mb-4" />
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger border-0 rounded-4 mb-4">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i>@ViewBag.Error
+                </div>
+            }
+
+            <form asp-action="Create" asp-controller="MiembroGimnasio" method="post">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Nombre" class="form-label fw-semibold">Nombre completo</label>
+                        <input asp-for="Nombre" class="form-control" placeholder="Ej: Juan Pérez" />
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Dni" class="form-label fw-semibold">
+                            DNI
+                            <span class="badge bg-secondary ms-1" style="font-size:0.68rem;">Usuario de acceso</span>
+                        </label>
+                        <input asp-for="Dni" class="form-control" placeholder="Ej: 35123456" />
+                        <div class="form-text">El DNI se usa para iniciar sesión en el sistema.</div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Contrasena" class="form-label fw-semibold">Contraseña inicial</label>
+                        <input asp-for="Contrasena" type="password" class="form-control"
+                               placeholder="Contraseña de acceso" />
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Email" class="form-label fw-semibold">Email</label>
+                        <input asp-for="Email" class="form-control" placeholder="Ej: juan@email.com" />
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Telefono" class="form-label fw-semibold">Teléfono</label>
+                        <input asp-for="Telefono" class="form-control" placeholder="Ej: 011-1234-5678" />
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="FechaRegistro" class="form-label fw-semibold">Fecha de Registro</label>
+                        <input asp-for="FechaRegistro" type="date" class="form-control" />
+                    </div>
+                </div>
+                <div class="border-top pt-4 mt-2">
+                    <div class="d-flex gap-3 justify-content-end">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-modern">Cancelar</a>
+                        <button type="submit" class="btn btn-dark btn-modern">
+                            <i class="fa-solid fa-user-plus me-2"></i>Dar de alta
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

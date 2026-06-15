@@ -1,0 +1,182 @@
+﻿@model List<ProgramacionV.Models.UsuarioViewModel>
+@{
+    ViewData["Title"] = "Usuarios del Sistema";
+    var mensaje = Context.Session.GetString("MensajeExito");
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-12">
+        <div class="modern-card">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">Usuarios del Sistema</h2>
+                    <p class="text-muted mb-0">Todos los usuarios registrados y sus roles</p>
+                </div>
+                <a asp-controller="Usuario" asp-action="Create" class="btn btn-dark btn-modern">
+                    <i class="fa-solid fa-user-plus me-2"></i>Nuevo Usuario
+                </a>
+            </div>
+
+            @if (!string.IsNullOrEmpty(mensaje))
+            {
+                <div class="alert alert-success border-0 rounded-4 mb-4">
+                    <i class="fa-solid fa-circle-check me-2"></i>@mensaje
+                </div>
+                Context.Session.Remove("MensajeExito");
+            }
+
+            <!-- Filtros por rol -->
+            <div class="mb-4 d-flex gap-2 flex-wrap">
+                <button type="button" class="btn-filtro active" data-rol="todos"
+                        onclick="filtrar(this)">
+                    <i class="fa-solid fa-users me-1"></i> Todos
+                </button>
+                <button type="button" class="btn-filtro" data-rol="Miembro"
+                        onclick="filtrar(this)">
+                    <i class="fa-solid fa-person me-1"></i> Miembros
+                </button>
+                <button type="button" class="btn-filtro" data-rol="Profesor"
+                        onclick="filtrar(this)">
+                    <i class="fa-solid fa-chalkboard-user me-1"></i> Profesores
+                </button>
+                <button type="button" class="btn-filtro" data-rol="Administrador"
+                        onclick="filtrar(this)">
+                    <i class="fa-solid fa-shield-halved me-1"></i> Administradores
+                </button>
+            </div>
+
+            @if (Model.Count == 0)
+            {
+                <div class="text-center py-5 text-muted">
+                    <i class="fa-solid fa-users fa-3x mb-3"></i>
+                    <p>No hay usuarios registrados aún.</p>
+                </div>
+            }
+            else
+            {
+                <div class="mb-3" id="contadorResultados"
+                     style="font-size:0.8rem; color:rgba(255,255,255,0.4);">
+                    Mostrando <span id="contadorNum">@Model.Count</span> usuario(s)
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle" id="tablaUsuarios">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Usuario</th>
+                                <th>Nombre completo</th>
+                                <th>DNI</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th>Rol</th>
+                                <th>Registro</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var u in Model)
+                            {
+                                <tr data-rol="@u.Rol">
+                                    <td>@u.Id</td>
+                                    <td class="fw-semibold">@u.Username</td>
+                                    <td>@u.NombreCompleto</td>
+                                    <td><span class="badge bg-dark">@u.Dni</span></td>
+                                    <td>@u.Email</td>
+                                    <td>@u.Telefono</td>
+                                    <td>
+                                        @{
+                                            var badgeColor = u.Rol switch
+                                            {
+                                                "Administrador" => "bg-warning text-dark",
+                                                "Profesor" => "bg-success",
+                                                _ => "bg-secondary"
+                                            };
+                                        }
+                                        <span class="badge @badgeColor">@u.Rol</span>
+                                    </td>
+                                    <td>@u.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                                    <td class="text-end">
+                                        <a asp-action="Edit" asp-route-id="@u.Id"
+                                               class="btn btn-sm btn-outline-dark btn-modern me-1">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@u.Id"
+                                              method="post" class="d-inline"
+                                              onsubmit="return confirm('¿Eliminar al usuario @u.Username?')">
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger btn-modern">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <div id="sinResultados" class="text-center py-4 text-muted"
+                         style="display:none;">
+                        <i class="fa-solid fa-filter-circle-xmark fa-2x mb-2"></i>
+                        <p>No hay usuarios con este rol.</p>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-filtro {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.15);
+        color: rgba(255,255,255,0.65);
+        border-radius: 20px;
+        padding: 6px 16px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .btn-filtro:hover {
+            background: rgba(99,102,241,0.15);
+            border-color: rgba(99,102,241,0.4);
+            color: white;
+        }
+
+        .btn-filtro.active {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 12px rgba(99,102,241,0.35);
+        }
+</style>
+
+@section Scripts {
+    <script>
+        function filtrar(btn) {
+            document.querySelectorAll('.btn-filtro')
+                    .forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const rolSeleccionado = btn.dataset.rol;
+            const filas = document.querySelectorAll('#tablaUsuarios tbody tr');
+            let visibles = 0;
+
+            filas.forEach(fila => {
+                const mostrar = rolSeleccionado === 'todos' ||
+                                fila.dataset.rol === rolSeleccionado;
+                fila.style.display = mostrar ? '' : 'none';
+                if (mostrar) visibles++;
+            });
+
+            document.getElementById('contadorNum').textContent = visibles;
+
+            const sinRes = document.getElementById('sinResultados');
+            if (sinRes) sinRes.style.display = visibles === 0 ? 'block' : 'none';
+        }
+    </script>
+}

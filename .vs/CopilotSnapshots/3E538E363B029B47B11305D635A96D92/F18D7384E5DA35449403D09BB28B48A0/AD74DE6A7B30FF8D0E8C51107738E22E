@@ -1,0 +1,12 @@
+﻿namespace ProgramacionV.Models
+{
+    public class ActividadViewModel
+    {
+        public int Id { get; set; }
+        public int ProfesorId { get; set; }
+        public string NombreProfesor { get; set; } = string.Empty;
+        public string Nombre { get; set; } = string.Empty;
+        public string Descripcion { get; set; } = string.Empty;
+        public string Horario { get; set; } = string.Empty;
+    }
+}

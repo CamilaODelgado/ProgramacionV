@@ -1,0 +1,88 @@
+﻿@model List<ProgramacionV.Models.InscripcionViewModel>
+@{
+    ViewData["Title"] = "Inscripciones";
+    var mensaje = Context.Session.GetString("MensajeExito");
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-12">
+        <div class="modern-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">Inscripciones</h2>
+                    <p class="text-muted mb-0">Miembros inscriptos en actividades</p>
+                </div>
+                <a asp-controller="Inscripcion" asp-action="Create" class="btn btn-dark btn-modern">
+                    <i class="fa-solid fa-plus me-2"></i>Nueva Inscripción
+                </a>
+            </div>
+
+            @if (!string.IsNullOrEmpty(mensaje))
+            {
+                <div class="alert alert-success border-0 rounded-4 mb-4">
+                    <i class="fa-solid fa-circle-check me-2"></i>@mensaje
+                </div>
+                Context.Session.Remove("MensajeExito");
+            }
+
+            @if (Model.Count == 0)
+            {
+                <div class="text-center py-5 text-muted">
+                    <i class="fa-solid fa-clipboard-list fa-3x mb-3"></i>
+                    <p>No hay inscripciones registradas aún.</p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Miembro</th>
+                                <th>Actividad</th>
+                                <th>Profesor</th>
+                                <th>Horario de clase</th>
+                                <th>Fecha inscripción</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var i in Model)
+                            {
+                                <tr>
+                                    <td>@i.Id</td>
+                                    <td class="fw-semibold">@i.NombreMiembro</td>
+                                    <td><span class="badge bg-dark">@i.NombreActividad</span></td>
+                                 
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(i.HorarioActividad))
+                                        {
+                                            <span class="badge bg-secondary">@i.HorarioActividad</span>
+                                        }
+                                        else
+                                        {
+
+                                            <span class="text-muted">—</span>
+                                        }
+                                    </td>
+                                    <td>@i.FechaInscripcion.ToString("dd/MM/yyyy")</td>
+                                    <td class="text-end">
+                                        <form asp-action="Delete" asp-route-id="@i.Id" method="post"
+                                              class="d-inline"
+                                              onsubmit="return confirm('¿Dar de baja esta inscripción?')">
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger btn-modern">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

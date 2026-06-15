@@ -1,0 +1,328 @@
+﻿@*
+    Login moderno con verificación de contraseña
+*@
+@{
+    Layout = null;
+}
+
+@model ProgramacionV.Models.UsuarioViewModel;
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Iniciar Sesión — FitZone Gym</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                min-height: 100vh;
+                background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-family: 'Segoe UI', sans-serif;
+                overflow: hidden;
+                position: relative;
+            }
+
+                body::before, body::after {
+                    content: '';
+                    position: absolute;
+                    border-radius: 50%;
+                    filter: blur(60px);
+                    opacity: 0.35;
+                }
+
+                body::before {
+                    width: 300px;
+                    height: 300px;
+                    background: #6366f1;
+                    top: -100px;
+                    left: -100px;
+                }
+
+                body::after {
+                    width: 250px;
+                    height: 250px;
+                    background: #06b6d4;
+                    bottom: -80px;
+                    right: -80px;
+                }
+
+            .login-container {
+                width: 100%;
+                max-width: 460px;
+                position: relative;
+                z-index: 2;
+            }
+
+            .login-card {
+                background: rgba(255,255,255,0.08);
+                backdrop-filter: blur(18px);
+                border: 1px solid rgba(255,255,255,0.15);
+                border-radius: 28px;
+                padding: 45px;
+                box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+                color: white;
+            }
+
+            .logo-circle {
+                width: 85px;
+                height: 85px;
+                background: linear-gradient(135deg, #6366f1, #8b5cf6);
+                border-radius: 50%;
+                margin: 0 auto 20px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 2rem;
+                box-shadow: 0 10px 25px rgba(99,102,241,0.4);
+            }
+
+            .login-title {
+                text-align: center;
+                font-size: 2rem;
+                font-weight: 700;
+                margin-bottom: 8px;
+            }
+
+            .login-subtitle {
+                text-align: center;
+                color: rgba(255,255,255,0.75);
+                margin-bottom: 35px;
+                font-size: 0.95rem;
+            }
+
+            .form-label {
+                font-weight: 600;
+                margin-bottom: 8px;
+                color: #f1f5f9;
+                font-size: 0.9rem;
+            }
+
+            .field-group {
+                margin-bottom: 18px;
+            }
+
+            .input-group-text {
+                background: rgba(255,255,255,0.08);
+                border: 1px solid rgba(255,255,255,0.15);
+                color: white;
+                border-radius: 14px 0 0 14px;
+            }
+
+            .form-control {
+                background: rgba(255,255,255,0.08);
+                border: 1px solid rgba(255,255,255,0.15);
+                color: white;
+                padding: 12px;
+            }
+
+                .form-control::placeholder {
+                    color: rgba(255,255,255,0.45);
+                }
+
+                .form-control:focus {
+                    background: rgba(255,255,255,0.12);
+                    color: white;
+                    border-color: #818cf8;
+                    box-shadow: 0 0 0 0.15rem rgba(129,140,248,0.35);
+                }
+
+            .input-group .form-control {
+                border-radius: 0;
+            }
+
+            .btn-eye {
+                background: rgba(255,255,255,0.08);
+                border: 1px solid rgba(255,255,255,0.15);
+                border-left: none;
+                color: rgba(255,255,255,0.6);
+                border-radius: 0 14px 14px 0;
+                padding: 0 14px;
+                cursor: pointer;
+                transition: 0.2s;
+            }
+
+                .btn-eye:hover {
+                    color: white;
+                    background: rgba(255,255,255,0.14);
+                }
+
+            .match-msg {
+                font-size: 0.78rem;
+                min-height: 18px;
+                margin-top: 5px;
+            }
+
+            .btn-login {
+                width: 100%;
+                padding: 13px;
+                border: none;
+                border-radius: 16px;
+                background: linear-gradient(135deg, #6366f1, #8b5cf6);
+                color: white;
+                font-weight: 700;
+                font-size: 1rem;
+                transition: all 0.3s ease;
+                margin-top: 14px;
+            }
+
+                .btn-login:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 10px 25px rgba(99,102,241,0.45);
+                }
+
+            .alert-custom {
+                background: rgba(239,68,68,0.15);
+                border: 1px solid rgba(239,68,68,0.35);
+                color: #fecaca;
+                border-radius: 14px;
+                padding: 12px;
+                margin-bottom: 22px;
+                font-size: 0.9rem;
+            }
+
+            .footer-text {
+                text-align: center;
+                margin-top: 25px;
+                color: rgba(255,255,255,0.5);
+                font-size: 0.82rem;
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+
+            <div class="logo-circle">
+                <i class="fa-solid fa-user-lock"></i>
+            </div>
+
+            <div class="login-title">Bienvenido</div>
+            <div class="login-subtitle">Inicia sesión para acceder al sistema</div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert-custom">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i>@ViewBag.Error
+                </div>
+            }
+
+            <form asp-controller="Usuario" asp-action="Index" method="post">
+
+                <!-- Usuario -->
+                <div class="field-group">
+                    <label class="form-label">Usuario</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <input asp-for="Username"
+                               class="form-control"
+                               placeholder="Ingresá tu usuario" />
+                    </div>
+                </div>
+
+                <!-- Contraseña -->
+                <div class="field-group">
+                    <label class="form-label">Contraseña</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input asp-for="Password"
+                               type="password"
+                               id="inputPass"
+                               class="form-control"
+                               placeholder="Ingresá tu contraseña" />
+                        <button type="button" class="btn-eye"
+                                onclick="toggleEye('inputPass', this)">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Verificar contraseña -->
+                <div class="field-group">
+                    <label class="form-label">Verificar contraseña</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-lock-open"></i>
+                        </span>
+                        <input type="password"
+                               id="inputVerify"
+                               class="form-control"
+                               placeholder="Repetí tu contraseña"
+                               oninput="checkMatch()" />
+                        <button type="button" class="btn-eye"
+                                onclick="toggleEye('inputVerify', this)">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="match-msg" id="matchMsg"></div>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fa-solid fa-right-to-bracket me-2"></i>
+                    Ingresar
+                </button>
+
+            </form>
+
+            <div class="footer-text">
+                © 2026 — FitZone Gym
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+            function toggleEye(inputId, btn) {
+                const inp  = document.getElementById(inputId);
+                const icon = btn.querySelector('i');
+                if (inp.type === 'password') {
+                    inp.type = 'text';
+                    icon.classList.replace('fa-eye', 'fa-eye-slash');
+                } else {
+                    inp.type = 'password';
+                    icon.classList.replace('fa-eye-slash', 'fa-eye');
+                }
+            }
+
+            function checkMatch() {
+                const pass   = document.getElementById('inputPass').value;
+                const verify = document.getElementById('inputVerify').value;
+                const msg    = document.getElementById('matchMsg');
+                if (!verify) { msg.textContent = ''; return; }
+                if (pass === verify) {
+                    msg.innerHTML =
+                        '<span style="color:#6ee7b7;">✓ Las contraseñas coinciden.</span>';
+                } else {
+                    msg.innerHTML =
+                        '<span style="color:#fca5a5;">✗ Las contraseñas no coinciden.</span>';
+                }
+            }
+
+            document.getElementById('inputPass').addEventListener('input', function () {
+                if (document.getElementById('inputVerify').value) checkMatch();
+            });
+    </script>
+
+</body>
+</html>

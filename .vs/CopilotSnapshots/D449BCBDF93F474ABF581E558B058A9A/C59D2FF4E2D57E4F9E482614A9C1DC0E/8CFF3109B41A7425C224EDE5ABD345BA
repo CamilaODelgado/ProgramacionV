@@ -1,0 +1,157 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
+using ProgramacionV.Models;
+using System.Reflection;
+using BCrypt;
+using BCrypt.Net;
+
+namespace ProgramacionV.Controllers
+{
+    public class UsuarioController : Controller
+    {
+        private readonly IConfiguration _configuration;
+
+        public UsuarioController(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
+
+
+        // POST
+        [HttpPost]
+        public IActionResult Index(UsuarioViewModel model)
+        {
+            string connectionString =
+                _configuration.GetConnectionString("MiBaseLocal");
+
+            using (SqlConnection sqlConnection =
+                   new SqlConnection(connectionString))
+            {
+                sqlConnection.Open();
+
+                string query =
+                    "SELECT Contrasena FROM Usuarios " +
+                    "WHERE Usuario = @Usuario";
+
+                using (SqlCommand cmd =
+                       new SqlCommand(query, sqlConnection))
+                {
+                    cmd.Parameters.AddWithValue("@Usuario", model.Username);
+
+                    object resultado = cmd.ExecuteScalar();
+
+                    if (resultado != null)
+                    {
+                        string passwordHash = resultado.ToString();
+
+                        // Defensive: ensure the stored value is a bcrypt hash before verifying
+                        bool passwordCorrecta = false;
+                        if (!string.IsNullOrEmpty(passwordHash) && passwordHash.StartsWith("$2"))
+                        {
+                            try
+                            {
+                                passwordCorrecta = BCrypt.Net.BCrypt.Verify(model.Password, passwordHash);
+                            }
+                            catch (BCrypt.Net.SaltParseException)
+                            {
+                                // Si el hash en DB tiene un formato inválido, tratamos como credenciales incorrectas
+                                passwordCorrecta = false;
+                            }
+                        }
+
+                        if (passwordCorrecta)
+                        {
+                            HttpContext.Session.SetString(
+                                "UsuarioLogueado",
+                                model.Username
+                            );
+
+                            return RedirectToAction("Create");
+                        }
+                    }
+                }
+            }
+
+            ViewBag.Error = "Usuario o contraseña incorrectos.";
+
+            return View(model);
+        }
+
+        // GET: UsuarioController
+
+        public ActionResult Index()
+        {
+            return View();
+        }
+
+        // GET: UsuarioController/Details/5
+        public ActionResult Details(int id)
+        {
+            return View();
+        }
+
+        // GET: UsuarioController/Create
+        public ActionResult Create()
+        {
+            var usuario = HttpContext.Session.GetString("UsuarioLogueado");
+            if (usuario == null)
+            {
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                return View();
+
+            }
+            
+        }
+        // POST: UsuarioController/Create
+        [HttpPost]
+        public IActionResult Create(UsuarioViewModel model)
+        {
+            string passwordCrypt;
+            passwordCrypt = BCrypt.Net.BCrypt.HashPassword(model.Password);
+
+
+
+
+            string connectionString =
+                _configuration.GetConnectionString("MiBaseLocal");
+
+            using (SqlConnection sqlConnection =
+                   new SqlConnection(connectionString))
+            {
+                sqlConnection.Open();
+
+                string query = "insert into Usuarios (Usuario, Contrasena) values (@Usuario, @Password)";
+
+                using (SqlCommand cmd =
+                       new SqlCommand(query, sqlConnection))
+                {
+                    cmd.Parameters.AddWithValue("@Usuario", model.Username);
+                    cmd.Parameters.AddWithValue("@Password", passwordCrypt);
+
+                    int count = cmd.ExecuteNonQuery();
+
+                    if (count > 0)
+                    {
+                        HttpContext.Session.SetString("UsuarioInsertado", model.Username);
+                        return RedirectToAction("Create");
+                    }
+                }
+            }
+
+            return View();
+        }
+
+
+
+
+        // GET: UsuarioController/Edit/5
+        public ActionResult Edit(int id)
+        {
+            return View();
+        }
+    }
+}

@@ -1,0 +1,58 @@
+﻿@model ProgramacionV.Models.MembresiaViewModel
+@{
+    ViewData["Title"] = "Nueva Membresía";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="modern-card">
+            <div class="mb-4">
+                <h2 class="fw-bold mb-1">Nueva Membresía</h2>
+                <p class="text-muted mb-0">Asigne una membresía a un miembro del gimnasio</p>
+            </div>
+            <hr class="mb-4" />
+            <form asp-action="Create" asp-controller="Membresia" method="post">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-semibold">Miembro</label>
+                        <select asp-for="MiembroId" class="form-control">
+                            <option value="">-- Seleccionar miembro --</option>
+                            @foreach (var m in (List<ProgramacionV.Models.MiembroGimnasioViewModel>)ViewBag.Miembros)
+                            {
+                                <option value="@m.Id">@m.Nombre</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Tipo" class="form-label fw-semibold">Tipo de Membresía</label>
+                        <select asp-for="Tipo" class="form-control">
+                            <option value="">-- Seleccionar tipo --</option>
+                            <option value="Mensual">Mensual</option>
+                            <option value="Trimestral">Trimestral</option>
+                            <option value="Anual">Anual</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Estado" class="form-label fw-semibold">Estado</label>
+                        <select asp-for="Estado" class="form-control">
+                            <option value="Activa">Activa</option>
+                            <option value="Inactiva">Inactiva</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="FechaVencimiento" class="form-label fw-semibold">Fecha de Vencimiento</label>
+                        <input asp-for="FechaVencimiento" type="date" class="form-control" />
+                    </div>
+                </div>
+                <div class="border-top pt-4 mt-2">
+                    <div class="d-flex gap-3 justify-content-end">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-modern">Cancelar</a>
+                        <button type="submit" class="btn btn-dark btn-modern">
+                            <i class="fa-solid fa-floppy-disk me-2"></i>Guardar Membresía
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

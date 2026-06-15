@@ -1,0 +1,82 @@
+﻿@model List<ProgramacionV.Models.MiembroGimnasioViewModel>
+@{
+    ViewData["Title"] = "Miembros del Gimnasio";
+    var mensaje = Context.Session.GetString("MensajeExito");
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-11">
+        <div class="modern-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">Miembros del Gimnasio</h2>
+                    <p class="text-muted mb-0">Cada miembro accede con su DNI y contraseña</p>
+                </div>
+                <a asp-controller="Usuario" asp-action="Create" class="btn btn-dark btn-modern">
+                    <i class="fa-solid fa-user-plus me-2"></i>Nuevo Miembro
+                </a>
+            </div>
+
+            @if (!string.IsNullOrEmpty(mensaje))
+            {
+                <div class="alert alert-success border-0 rounded-4 mb-4">
+                    <i class="fa-solid fa-circle-check me-2"></i>@mensaje
+                </div>
+                Context.Session.Remove("MensajeExito");
+            }
+
+            @if (Model.Count == 0)
+            {
+                <div class="text-center py-5 text-muted">
+                    <i class="fa-solid fa-users fa-3x mb-3"></i>
+                    <p>No hay miembros registrados aún.</p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>DNI (usuario)</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th>Registro</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var m in Model)
+                            {
+                                <tr>
+                                    <td>@m.Id</td>
+                                    <td class="fw-semibold">@m.Nombre</td>
+                                    <td><span class="badge bg-dark">@m.Dni</span></td>
+                                    <td>@m.Email</td>
+                                    <td>@m.Telefono</td>
+                                    <td>@m.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                                    <td class="text-end">
+                                        <a asp-action="Edit" asp-route-id="@m.Id"
+                                               class="btn btn-sm btn-outline-dark btn-modern me-1">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@m.Id" method="post"
+                                              class="d-inline"
+                                              onsubmit="return confirm('¿Eliminar a @m.Nombre y su acceso?')">
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger btn-modern">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

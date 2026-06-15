@@ -1,0 +1,210 @@
+﻿@model ProgramacionV.Models.UsuarioViewModel
+
+@{
+    ViewData["Title"] = "Alta de Usuario";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="modern-card">
+
+            <div class="mb-4">
+                <h2 class="fw-bold mb-1">Alta de Usuario</h2>
+                <p class="text-muted mb-0">
+                    Complete los datos. El rol determinará a qué sección pertenece el usuario.
+                </p>
+            </div>
+
+            <hr class="mb-4" />
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger border-0 rounded-4 mb-4">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i>@ViewBag.Error
+                </div>
+            }
+
+            <form asp-action="Create" asp-controller="Usuario" method="post">
+
+                <div class="row">
+
+                    <!-- Nombre de usuario -->
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Username" class="form-label fw-semibold">
+                            Nombre de usuario
+                        </label>
+                        <input asp-for="Username" class="form-control"
+                               placeholder="Ej: camila123" />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+
+                    <!-- Nombre completo -->
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="NombreCompleto" class="form-label fw-semibold">
+                            Nombre completo
+                        </label>
+                        <input asp-for="NombreCompleto" class="form-control"
+                               placeholder="Ej: Camila García" />
+                    </div>
+
+                    <!-- DNI — máx 8 caracteres -->
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Dni" class="form-label fw-semibold">
+                            DNI
+                            <span class="badge bg-secondary ms-1" style="font-size:0.65rem;">
+                                Máx. 8 dígitos
+                            </span>
+                        </label>
+                        <input asp-for="Dni" class="form-control"
+                               placeholder="Ej: 35123456"
+                               maxlength="8"
+                               oninput="this.value=this.value.replace(/\D/g,'')" />
+                        <div class="form-text" id="dniCount">0 / 8 caracteres</div>
+                    </div>
+
+                    <!-- Email con validación -->
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Email" class="form-label fw-semibold">Email</label>
+                        <input asp-for="Email" class="form-control"
+                               placeholder="Ej: camila@gmail.com"
+                               type="email"
+                               pattern="[^@]+@[^@]+\.com"
+                               title="Debe contener '@' y terminar en '.com'" />
+                        <div class="form-text">Formato requerido: ejemplo@dominio.com</div>
+                    </div>
+
+                    <!-- Teléfono -->
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Telefono" class="form-label fw-semibold">Teléfono</label>
+                        <input asp-for="Telefono" class="form-control"
+                               placeholder="Ej: 011-1234-5678" />
+                    </div>
+
+                    <!-- Fecha de registro -->
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="FechaRegistro" class="form-label fw-semibold">
+                            Fecha de Registro
+                        </label>
+                        <input asp-for="FechaRegistro" type="date" class="form-control" />
+                    </div>
+
+                    <!-- Contraseña con ojo -->
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Password" class="form-label fw-semibold">Contraseña</label>
+                        <div class="input-group">
+                            <input asp-for="Password" type="password" class="form-control"
+                                   id="inputPassword"
+                                   placeholder="Ingrese la contraseña" />
+                            <button type="button" class="btn btn-outline-secondary"
+                                    style="border-radius:0 12px 12px 0;
+                                           border-color:rgba(255,255,255,0.15);"
+                                    onclick="togglePassword('inputPassword', this)">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <!-- Verificar contraseña con ojo -->
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="ConfirmPassword" class="form-label fw-semibold">
+                            Verificar contraseña
+                        </label>
+                        <div class="input-group">
+                            <input asp-for="ConfirmPassword" type="password" class="form-control"
+                                   id="inputConfirm"
+                                   placeholder="Repita la contraseña" />
+                            <button type="button" class="btn btn-outline-secondary"
+                                    style="border-radius:0 12px 12px 0;
+                                           border-color:rgba(255,255,255,0.15);"
+                                    onclick="togglePassword('inputConfirm', this)">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="form-text" id="matchMsg"></div>
+                    </div>
+
+                    <!-- Rol -->
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Rol" class="form-label fw-semibold">Rol</label>
+                        <select asp-for="Rol" class="form-control">
+                            <option value="Miembro">Miembro</option>
+                            <option value="Profesor">Profesor</option>
+                            <option value="Administrador">Administrador</option>
+                        </select>
+                        <div class="form-text">
+                            Miembro → lista de miembros &nbsp;|&nbsp;
+                            Profesor → lista de profesores &nbsp;|&nbsp;
+                            Administrador → lista de usuarios
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="border-top pt-4 mt-2">
+                    <div class="d-flex gap-3 justify-content-end">
+                        <a asp-controller="Usuario" asp-action="Lista"
+                           class="btn btn-outline-secondary btn-modern">Cancelar</a>
+                        <button type="submit" class="btn btn-dark btn-modern">
+                            <i class="fa-solid fa-user-plus me-2"></i>Dar de alta
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        // Mostrar/ocultar contraseña
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon  = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        // Contador de caracteres DNI
+        const dniInput = document.getElementById('Dni');
+        const dniCount = document.getElementById('dniCount');
+        if (dniInput) {
+            dniInput.addEventListener('input', () => {
+                const len = dniInput.value.length;
+                dniCount.textContent = `${len} / 8 caracteres`;
+                dniCount.style.color = len === 8
+                    ? '#6ee7b7'
+                    : 'rgba(255,255,255,0.4)';
+            });
+        }
+
+        // Verificar contraseñas en tiempo real
+        const passInput    = document.getElementById('inputPassword');
+        const confirmInput = document.getElementById('inputConfirm');
+        const matchMsg     = document.getElementById('matchMsg');
+
+        function checkMatch() {
+            if (!confirmInput.value) { matchMsg.textContent = ''; return; }
+            if (passInput.value === confirmInput.value) {
+                matchMsg.innerHTML =
+                    '<span style="color:#6ee7b7;">✓ Las contraseñas coinciden.</span>';
+            } else {
+                matchMsg.innerHTML =
+                    '<span style="color:#fca5a5;">✗ Las contraseñas no coinciden.</span>';
+            }
+        }
+
+        if (passInput && confirmInput) {
+            passInput.addEventListener('input', checkMatch);
+            confirmInput.addEventListener('input', checkMatch);
+        }
+    </script>
+}

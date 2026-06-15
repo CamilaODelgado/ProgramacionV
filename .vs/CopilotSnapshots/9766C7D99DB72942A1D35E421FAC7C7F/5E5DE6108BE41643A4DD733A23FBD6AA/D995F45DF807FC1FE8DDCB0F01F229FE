@@ -1,0 +1,182 @@
+﻿@model ProgramacionV.Models.InscripcionViewModel
+@{
+    ViewData["Title"] = "Nueva Inscripción";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="modern-card">
+            <div class="mb-4">
+                <h2 class="fw-bold mb-1">Nueva Inscripción</h2>
+                <p class="text-muted mb-0">
+                    La fecha debe coincidir con un día habilitado en el horario de la actividad.
+                </p>
+            </div>
+            <hr class="mb-4" />
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger border-0 rounded-4 mb-4">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i>@ViewBag.Error
+                </div>
+            }
+
+            <form asp-action="Create" asp-controller="Inscripcion" method="post">
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-semibold">Miembro</label>
+                        <select asp-for="MiembroId" class="form-control">
+                            <option value="">-- Seleccionar miembro --</option>
+                            @foreach (var m in
+                                (List<ProgramacionV.Models.MiembroGimnasioViewModel>)ViewBag.Miembros)
+                            {
+                                <option value="@m.Id">@m.Nombre (@m.Dni)</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-semibold">Actividad</label>
+                        <select asp-for="ActividadId" class="form-control"
+                                id="selectActividad" onchange="mostrarInfoActividad()">
+                            <option value="">-- Seleccionar actividad --</option>
+                            @foreach (var a in
+                                (List<ProgramacionV.Models.ActividadViewModel>)ViewBag.Actividades)
+                            {
+                                <option value="@a.Id"
+                                        data-horario="@a.Horario"
+                                        data-desc="@a.Descripcion">
+                                    
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Panel de info -->
+                    <div class="col-12 mb-4" id="panelActividad" style="display:none;">
+                        <div class="rounded-3 p-3"
+                             style="background:rgba(99,102,241,0.08);
+                            border:1px solid rgba(99,102,241,0.2);">
+                            <div class="row g-3">
+                                <div class="col-sm-4">
+                                    <div style="font-size:0.7rem; font-weight:700;
+                                        text-transform:uppercase; letter-spacing:0.5px;
+                                        color:rgba(255,255,255,0.4);">
+                                        Profesor
+                                    </div>
+                                    <div id="infoProfesor"
+                                         style="font-weight:600; color:white; font-size:0.9rem;"></div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div style="font-size:0.7rem; font-weight:700;
+                                        text-transform:uppercase; letter-spacing:0.5px;
+                                        color:rgba(255,255,255,0.4);">
+                                        Días y horario
+                                    </div>
+                                    <div id="infoHorario"
+                                         style="font-weight:600; color:#818cf8; font-size:0.9rem;"></div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div style="font-size:0.7rem; font-weight:700;
+                                        text-transform:uppercase; letter-spacing:0.5px;
+                                        color:rgba(255,255,255,0.4);">
+                                        Descripción
+                                    </div>
+                                    <div id="infoDesc"
+                                         style="color:rgba(255,255,255,0.6); font-size:0.85rem;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="FechaInscripcion" class="form-label fw-semibold">
+                            Fecha de Inscripción
+                        </label>
+                        <input asp-for="FechaInscripcion" type="date"
+                               class="form-control" id="fechaInput" />
+                        <div class="form-text" id="avisoFecha"></div>
+                    </div>
+
+                </div>
+
+                <div class="border-top pt-4 mt-2">
+                    <div class="d-flex gap-3 justify-content-end">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-modern">Cancelar</a>
+                        <button type="submit" class="btn btn-dark btn-modern">
+                            <i class="fa-solid fa-floppy-disk me-2"></i>Guardar Inscripción
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        const diasMap = {
+            'lunes':1, 'martes':2, 'miércoles':3, 'miercoles':3,
+            'jueves':4, 'viernes':5, 'sábado':6, 'sabado':6, 'domingo':0
+        };
+        let diasHabilitados = [];
+
+        function mostrarInfoActividad() {
+            const sel   = document.getElementById('selectActividad');
+            const panel = document.getElementById('panelActividad');
+            const opt   = sel.options[sel.selectedIndex];
+
+            if (!sel.value) {
+                panel.style.display = 'none';
+                diasHabilitados = [];
+                document.getElementById('avisoFecha').textContent = '';
+                return;
+            }
+
+            document.getElementById('infoProfesor').textContent =
+                opt.dataset.profesor || '—';
+            document.getElementById('infoHorario').textContent =
+                opt.dataset.horario  || '—';
+            document.getElementById('infoDesc').textContent =
+                opt.dataset.desc     || '—';
+            panel.style.display = 'block';
+
+            diasHabilitados = [];
+            (opt.dataset.horario || '').split('|').forEach(seg => {
+                const dia = seg.trim().split(' ')[0].trim().toLowerCase();
+                if (diasMap[dia] !== undefined) diasHabilitados.push(diasMap[dia]);
+            });
+            validarFecha();
+        }
+
+        function validarFecha() {
+            const aviso    = document.getElementById('avisoFecha');
+            const fechaVal = document.getElementById('fechaInput').value;
+            if (!fechaVal || diasHabilitados.length === 0) {
+                aviso.textContent = '';
+                return;
+            }
+            const [y, m, d] = fechaVal.split('-').map(Number);
+            const diaSemana = new Date(y, m - 1, d).getDay();
+
+            if (!diasHabilitados.includes(diaSemana)) {
+                aviso.innerHTML =
+                    '<span style="color:#fca5a5;">' +
+                    '⚠ El día no corresponde a los días de clase. ' +
+                    'La inscripción será rechazada.' +
+                    '</span>';
+            } else {
+                aviso.innerHTML =
+                    '<span style="color:#6ee7b7;">' +
+                    '✓ Día válido para esta actividad.' +
+                    '</span>';
+            }
+        }
+
+        document.getElementById('fechaInput').addEventListener('change', validarFecha);
+    </script>
+}

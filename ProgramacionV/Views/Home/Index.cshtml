@@ -1,0 +1,523 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<!-- HERO -->
+<div class="hz-hero">
+    <div class="hz-hero-bg"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+                <div class="hz-eyebrow">
+                    <span class="hz-dot"></span> Sistema de gestión activo
+                </div>
+                <h1 class="hz-title">
+                    Gestioná tu gimnasio<br>
+                    <span class="hz-accent">desde un solo lugar</span>
+                </h1>
+                <p class="hz-subtitle">
+                    Miembros, membresías, profesores, actividades e inscripciones —
+                    todo centralizado, sin papeles, sin fricción.
+                </p>
+                <div class="hz-cta-row">
+                    <a asp-controller="MiembroGimnasio" asp-action="Create"
+                       class="btn hz-btn-primary">
+                        <i class="fa-solid fa-user-plus me-2"></i>Nuevo miembro
+                    </a>
+                    <a asp-controller="Inscripcion" asp-action="Create"
+                       class="btn hz-btn-ghost">
+                        <i class="fa-solid fa-clipboard-check me-2"></i>Inscribir en actividad
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5 d-none d-lg-flex justify-content-end">
+                <div class="hz-stats-grid">
+                    <div class="hz-stat-card hz-stat-indigo">
+                        <i class="fa-solid fa-users hz-stat-icon"></i>
+                        <div class="hz-stat-label">Miembros</div>
+                        <div class="hz-stat-sub">Gestión completa</div>
+                    </div>
+                    <div class="hz-stat-card">
+                        <i class="fa-solid fa-dumbbell hz-stat-icon"></i>
+                        <div class="hz-stat-label">Actividades</div>
+                        <div class="hz-stat-sub">Por profesor</div>
+                    </div>
+                    <div class="hz-stat-card">
+                        <i class="fa-solid fa-id-card hz-stat-icon"></i>
+                        <div class="hz-stat-label">Membresías</div>
+                        <div class="hz-stat-sub">Mensual · Anual</div>
+                    </div>
+                    <div class="hz-stat-card hz-stat-indigo">
+                        <i class="fa-solid fa-clipboard-check hz-stat-icon"></i>
+                        <div class="hz-stat-label">Inscripciones</div>
+                        <div class="hz-stat-sub">Sin duplicados</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ACCESOS RÁPIDOS -->
+<div class="container hz-section">
+
+    <div class="hz-section-header">
+        <h2 class="hz-section-title">Accesos rápidos</h2>
+        <p class="hz-section-sub">Todas las secciones del sistema en un clic</p>
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-sm-6 col-lg-4">
+            <div class="hz-card hz-card--accent">
+                <div class="hz-card-icon-wrap"><i class="fa-solid fa-users"></i></div>
+                <div class="hz-card-body">
+                    <h3 class="hz-card-title">Miembros</h3>
+                    <p class="hz-card-desc">Alta, edición y baja de miembros del gimnasio.</p>
+                    <div class="hz-card-actions">
+                        <a asp-controller="MiembroGimnasio" asp-action="Index" class="hz-link">
+                            Ver listado <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                        <a asp-controller="MiembroGimnasio" asp-action="Create" class="hz-btn-card">
+                            <i class="fa-solid fa-plus"></i> Nuevo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+            <div class="hz-card">
+                <div class="hz-card-icon-wrap"><i class="fa-solid fa-id-card"></i></div>
+                <div class="hz-card-body">
+                    <h3 class="hz-card-title">Membresías</h3>
+                    <p class="hz-card-desc">Asigná membresías mensuales, trimestrales o anuales.</p>
+                    <div class="hz-card-actions">
+                        <a asp-controller="Membresia" asp-action="Index" class="hz-link">
+                            Ver listado <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                        <a asp-controller="Membresia" asp-action="Create" class="hz-btn-card">
+                            <i class="fa-solid fa-plus"></i> Nueva
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+            <div class="hz-card">
+                <div class="hz-card-icon-wrap"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <div class="hz-card-body">
+                    <h3 class="hz-card-title">Profesores</h3>
+                    <p class="hz-card-desc">Registrá los instructores y su especialidad.</p>
+                    <div class="hz-card-actions">
+                        <a asp-controller="Profesor" asp-action="Index" class="hz-link">
+                            Ver listado <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                        <a asp-controller="Profesor" asp-action="Create" class="hz-btn-card">
+                            <i class="fa-solid fa-plus"></i> Nuevo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+            <div class="hz-card">
+                <div class="hz-card-icon-wrap"><i class="fa-solid fa-calendar-days"></i></div>
+                <div class="hz-card-body">
+                    <h3 class="hz-card-title">Actividades</h3>
+                    <p class="hz-card-desc">Yoga, Pilates, Crossfit, Cardio y más.</p>
+                    <div class="hz-card-actions">
+                        <a asp-controller="Actividad" asp-action="Index" class="hz-link">
+                            Ver listado <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                        <a asp-controller="Actividad" asp-action="Create" class="hz-btn-card">
+                            <i class="fa-solid fa-plus"></i> Nueva
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+            <div class="hz-card hz-card--accent">
+                <div class="hz-card-icon-wrap"><i class="fa-solid fa-clipboard-check"></i></div>
+                <div class="hz-card-body">
+                    <h3 class="hz-card-title">Inscripciones</h3>
+                    <p class="hz-card-desc">Inscribí miembros a las actividades disponibles.</p>
+                    <div class="hz-card-actions">
+                        <a asp-controller="Inscripcion" asp-action="Index" class="hz-link">
+                            Ver listado <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                        <a asp-controller="Inscripcion" asp-action="Create" class="hz-btn-card">
+                            <i class="fa-solid fa-plus"></i> Nueva
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+            <div class="hz-card hz-card--admin">
+                <div class="hz-card-icon-wrap"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="hz-card-body">
+                    <h3 class="hz-card-title">Acceso al sistema</h3>
+                    <h3 class="hz-card-title">Alta de Miembros</h3>
+                    <p class="hz-card-desc">
+                        El alta crea automáticamente el usuario de acceso (DNI y contraseña).
+                    </p>
+                    <div class="hz-card-actions">
+                        <a asp-controller="MiembroGimnasio" asp-action="Index" class="hz-link">
+                            Ver miembros <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                        <a asp-controller="MiembroGimnasio" asp-action="Create" class="hz-btn-card">
+                            <i class="fa-solid fa-plus"></i> Nuevo
+                        </a>
+                    </div>
+                    <div class="hz-card-actions">
+                        <a asp-controller="Usuario" asp-action="Index" class="hz-link">
+                            Ir al login <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                        <a asp-controller="Usuario" asp-action="Create" class="hz-btn-card">
+                            <i class="fa-solid fa-plus"></i> Nuevo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- FLUJO DE TRABAJO -->
+<div class="hz-flow-section">
+    <div class="container">
+
+        <div class="hz-section-header">
+            <h2 class="hz-section-title" style="color:white;">¿Por dónde empezar?</h2>
+            <p class="hz-section-sub">Seguí este orden para cargar datos por primera vez</p>
+        </div>
+
+        <div class="row g-0 align-items-center justify-content-center">
+            <div class="col-auto">
+                <div class="hz-step">
+                    <div class="hz-step-num">1</div>
+                    <div class="hz-step-text"><strong>Profesores</strong><span>Cargá los instructores</span></div>
+                </div>
+            </div>
+            <div class="hz-step-arrow col-auto d-none d-md-block">
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            <div class="col-auto">
+                <div class="hz-step">
+                    <div class="hz-step-num">2</div>
+                    <div class="hz-step-text"><strong>Actividades</strong><span>Asignalas a un profesor</span></div>
+                </div>
+            </div>
+            <div class="hz-step-arrow col-auto d-none d-md-block">
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            <div class="col-auto">
+                <div class="hz-step">
+                    <div class="hz-step-num">3</div>
+                    <div class="hz-step-text"><strong>Miembros</strong><span>Registrá los socios</span></div>
+                </div>
+            </div>
+            <div class="hz-step-arrow col-auto d-none d-md-block">
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            <div class="col-auto">
+                <div class="hz-step">
+                    <div class="hz-step-num">4</div>
+                    <div class="hz-step-text"><strong>Membresías</strong><span>Asignalas a cada miembro</span></div>
+                </div>
+            </div>
+            <div class="hz-step-arrow col-auto d-none d-md-block">
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            <div class="col-auto">
+                <div class="hz-step">
+                    <div class="hz-step-num hz-step-num--accent">5</div>
+                    <div class="hz-step-text"><strong>Inscripciones</strong><span>Conectá miembros y clases</span></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ESTILOS DE ESTA PÁGINA -->
+<style>
+
+    .hz-hero {
+        position: relative;
+        padding: 64px 0 60px;
+        margin: -30px -12px 0;
+        overflow: hidden;
+    }
+
+    .hz-hero-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg,
+            rgba(99,102,241,0.18) 0%,
+            rgba(139,92,246,0.10) 50%,
+            transparent 100%);
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .hz-hero::before {
+        content: '';
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(99,102,241,0.2) 0%, transparent 70%);
+        top: -100px;
+        right: 5%;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .hz-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(99,102,241,0.15);
+        border: 1px solid rgba(99,102,241,0.3);
+        color: #a5b4fc;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 5px 14px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+    }
+
+    .hz-dot {
+        width: 6px;
+        height: 6px;
+        background: #6366f1;
+        border-radius: 50%;
+        animation: hz-pulse 2s infinite;
+    }
+
+    @@keyframes hz-pulse {
+        0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(99,102,241,0.4); }
+        50%       { opacity: 0.6; box-shadow: 0 0 0 4px rgba(99,102,241,0); }
+    }
+
+    .hz-title {
+        font-size: 2.6rem;
+        font-weight: 900;
+        color: white;
+        line-height: 1.15;
+        margin-bottom: 16px;
+        letter-spacing: -0.5px;
+    }
+
+    .hz-accent {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hz-subtitle {
+        color: rgba(255,255,255,0.5);
+        font-size: 1rem;
+        line-height: 1.65;
+        max-width: 480px;
+        margin-bottom: 32px;
+    }
+
+    .hz-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .hz-btn-primary {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        border: none;
+        border-radius: 14px;
+        padding: 12px 22px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+        box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+    }
+
+    .hz-btn-primary:hover {
+        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(99,102,241,0.5);
+    }
+
+    .hz-btn-ghost {
+        background: transparent;
+        color: rgba(255,255,255,0.7);
+        border: 1.5px solid rgba(255,255,255,0.2);
+        border-radius: 14px;
+        padding: 12px 22px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+    }
+
+    .hz-btn-ghost:hover {
+        color: white;
+        border-color: rgba(99,102,241,0.5);
+        background: rgba(99,102,241,0.1);
+    }
+
+    .hz-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .hz-stat-card {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 16px;
+        padding: 20px 18px;
+        text-align: center;
+        transition: 0.2s;
+        backdrop-filter: blur(8px);
+    }
+
+    .hz-stat-card:hover {
+        background: rgba(255,255,255,0.07);
+        border-color: rgba(99,102,241,0.3);
+        transform: translateY(-2px);
+    }
+
+    .hz-stat-card.hz-stat-indigo {
+        background: rgba(99,102,241,0.12);
+        border-color: rgba(99,102,241,0.25);
+    }
+
+    .hz-stat-icon { font-size: 1.4rem; color: rgba(255,255,255,0.35); margin-bottom: 8px; display: block; }
+    .hz-stat-card.hz-stat-indigo .hz-stat-icon { color: #818cf8; }
+    .hz-stat-label { font-size: 0.82rem; font-weight: 700; color: white; }
+    .hz-stat-sub   { font-size: 0.68rem; color: rgba(255,255,255,0.3); margin-top: 2px; }
+
+    .hz-section { margin-top: 52px; }
+    .hz-section-header { margin-bottom: 28px; }
+    .hz-section-title { font-size: 1.45rem; font-weight: 800; color: white; margin: 0 0 4px; }
+    .hz-section-sub   { font-size: 0.875rem; color: rgba(255,255,255,0.4); margin: 0; }
+
+    .hz-card {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.09);
+        border-radius: 18px;
+        padding: 20px 18px 16px;
+        height: 100%;
+        display: flex;
+        gap: 16px;
+        transition: all 0.2s;
+        backdrop-filter: blur(12px);
+    }
+
+    .hz-card:hover {
+        background: rgba(255,255,255,0.08);
+        border-color: rgba(99,102,241,0.35);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+    }
+
+    .hz-card--accent { border-left: 2px solid rgba(99,102,241,0.6); }
+    .hz-card--admin  { border-left: 2px solid rgba(139,92,246,0.5); }
+
+    .hz-card-icon-wrap {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        background: rgba(99,102,241,0.12);
+        border: 1px solid rgba(99,102,241,0.2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        color: #818cf8;
+        transition: 0.2s;
+    }
+
+    .hz-card:hover .hz-card-icon-wrap {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        border-color: transparent;
+        color: white;
+        box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+    }
+
+    .hz-card-body  { flex: 1; display: flex; flex-direction: column; }
+    .hz-card-title { font-size: 0.95rem; font-weight: 700; color: white; margin: 0 0 4px; }
+    .hz-card-desc  { font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.45; flex: 1; margin: 0 0 14px; }
+
+    .hz-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .hz-link { font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.5); text-decoration: none; transition: 0.15s; }
+    .hz-link:hover { color: #818cf8; }
+
+    .hz-btn-card {
+        background: rgba(99,102,241,0.15);
+        color: #a5b4fc;
+        border: 1px solid rgba(99,102,241,0.25);
+        border-radius: 8px;
+        padding: 5px 12px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: 0.2s;
+    }
+
+    .hz-btn-card:hover {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        border-color: transparent;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(99,102,241,0.35);
+    }
+
+    .hz-flow-section {
+        margin: 52px -12px 0;
+        padding: 48px 0 52px;
+        background: rgba(99,102,241,0.06);
+        border-top: 1px solid rgba(99,102,241,0.15);
+        border-bottom: 1px solid rgba(99,102,241,0.15);
+    }
+
+    .hz-step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 18px; }
+
+    .hz-step-num {
+        width: 40px;
+        height: 40px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 10px;
+    }
+
+    .hz-step-num--accent {
+        background: rgba(99,102,241,0.2);
+        border-color: rgba(99,102,241,0.45);
+        color: #818cf8;
+        box-shadow: 0 0 16px rgba(99,102,241,0.2);
+    }
+
+    .hz-step-text { display: flex; flex-direction: column; gap: 2px; }
+    .hz-step-text strong { font-size: 0.82rem; font-weight: 700; color: white; }
+    .hz-step-text span   { font-size: 0.72rem; color: rgba(255,255,255,0.3); }
+
+    .hz-step-arrow { color: rgba(255,255,255,0.15); font-size: 0.75rem; padding: 0 4px; margin-bottom: 20px; }
+
+    @@media (max-width: 768px) {
+        .hz-title { font-size: 2rem; }
+        .hz-hero  { padding: 44px 0 48px; }
+    }
+
+</style>
