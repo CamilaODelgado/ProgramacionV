@@ -23,7 +23,10 @@ namespace ProgramacionV.Controllers
             using (var conn = new SqlConnection(GetConnectionString()))
             {
                 conn.Open();
-                string query = "SELECT Id, Nombre, Email, Especialidad FROM Profesores ORDER BY Nombre";
+                string query = @"SELECT p.Id, u.NombreCompleto, u.Email
+                                FROM Profesores p
+                                INNER JOIN Usuarios u ON p.usuarioId = u.Id
+                                ORDER BY u.NombreCompleto";
                 using (var cmd = new SqlCommand(query, conn))
                 using (var reader = cmd.ExecuteReader())
                 {
@@ -33,8 +36,7 @@ namespace ProgramacionV.Controllers
                         {
                             Id = reader.GetInt32(0),
                             Nombre = reader.GetString(1),
-                            Email = reader.IsDBNull(2) ? "" : reader.GetString(2),
-                            Especialidad = reader.IsDBNull(3) ? "" : reader.GetString(3)
+                            Email = reader.IsDBNull(2) ? "" : reader.GetString(2)
                         });
                     }
                 }
@@ -51,12 +53,23 @@ namespace ProgramacionV.Controllers
             using (var conn = new SqlConnection(GetConnectionString()))
             {
                 conn.Open();
-                string query = "INSERT INTO Profesores (Nombre, Email, Especialidad) VALUES (@Nombre, @Email, @Especialidad)";
-                using (var cmd = new SqlCommand(query, conn))
+                // Primero crear el usuario
+                string queryUsuario = @"INSERT INTO Usuarios (NombreCompleto, Email, Usuario, Contrasena, Rol, Telefono, Dni, FechaRegistro)
+                                        VALUES (@Nombre, @Email, @Nombre, '', 'Profesor', '', '', GETDATE());
+                                        SELECT SCOPE_IDENTITY();";
+                int usuarioId = 0;
+                using (var cmd = new SqlCommand(queryUsuario, conn))
                 {
                     cmd.Parameters.AddWithValue("@Nombre", model.Nombre);
                     cmd.Parameters.AddWithValue("@Email", model.Email ?? "");
-                    cmd.Parameters.AddWithValue("@Especialidad", model.Especialidad ?? "");
+                    usuarioId = Convert.ToInt32(cmd.ExecuteScalar());
+                }
+
+                // Luego crear el profesor vinculado al usuario
+                string queryProfesor = "INSERT INTO Profesores (usuarioId) VALUES (@usuarioId)";
+                using (var cmd = new SqlCommand(queryProfesor, conn))
+                {
+                    cmd.Parameters.AddWithValue("@usuarioId", usuarioId);
                     cmd.ExecuteNonQuery();
                 }
             }
@@ -73,7 +86,10 @@ namespace ProgramacionV.Controllers
             {
                 conn.Open();
                 using (var cmd = new SqlCommand(
-                    "SELECT Id, Nombre, Email, Especialidad FROM Profesores WHERE Id = @Id",
+                    @"SELECT p.Id, u.NombreCompleto, u.Email
+                      FROM Profesores p
+                      INNER JOIN Usuarios u ON p.usuarioId = u.Id
+                      WHERE p.Id = @Id",
                     conn))
                 {
                     cmd.Parameters.AddWithValue("@Id", id);
@@ -85,8 +101,7 @@ namespace ProgramacionV.Controllers
                             {
                                 Id = reader.GetInt32(0),
                                 Nombre = reader.GetString(1),
-                                Email = reader.IsDBNull(2) ? "" : reader.GetString(2),
-                                Especialidad = reader.IsDBNull(3) ? "" : reader.GetString(3)
+                                Email = reader.IsDBNull(2) ? "" : reader.GetString(2)
                             };
                         }
                     }
@@ -121,13 +136,26 @@ namespace ProgramacionV.Controllers
             using (var conn = new SqlConnection(GetConnectionString()))
             {
                 conn.Open();
-                using (var cmd = new SqlCommand("UPDATE Profesores SET Nombre=@Nombre, Email=@Email, Especialidad=@Especialidad WHERE Id=@Id", conn))
+                // Obtener el usuarioId del profesor
+                int usuarioId = 0;
+                using (var cmd = new SqlCommand("SELECT usuarioId FROM Profesores WHERE Id = @Id", conn))
                 {
-                    cmd.Parameters.AddWithValue("@Nombre", model.Nombre);
-                    cmd.Parameters.AddWithValue("@Email", model.Email ?? "");
-                    cmd.Parameters.AddWithValue("@Especialidad", model.Especialidad ?? "");
                     cmd.Parameters.AddWithValue("@Id", model.Id);
-                    cmd.ExecuteNonQuery();
+                    var result = cmd.ExecuteScalar();
+                    if (result != null)
+                        usuarioId = Convert.ToInt32(result);
+                }
+
+                // Actualizar el usuario
+                if (usuarioId > 0)
+                {
+                    using (var cmd = new SqlCommand("UPDATE Usuarios SET NombreCompleto=@Nombre, Email=@Email WHERE Id=@UsuarioId", conn))
+                    {
+                        cmd.Parameters.AddWithValue("@Nombre", model.Nombre);
+                        cmd.Parameters.AddWithValue("@Email", model.Email ?? "");
+                        cmd.Parameters.AddWithValue("@UsuarioId", usuarioId);
+                        cmd.ExecuteNonQuery();
+                    }
                 }
             }
 

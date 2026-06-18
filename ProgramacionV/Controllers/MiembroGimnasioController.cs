@@ -23,9 +23,11 @@ namespace ProgramacionV.Controllers
             using (var conn = new SqlConnection(GetConnectionString()))
             {
                 conn.Open();
-                string query = @"SELECT Id, Nombre, ISNULL(Dni,''), Email,
-                                        ISNULL(Telefono,''), FechaRegistro
-                                 FROM MiembrosGimnasio ORDER BY Nombre";
+                string query = @"SELECT m.Id, u.NombreCompleto, ISNULL(u.Dni,''), u.Email,
+                                        ISNULL(u.Telefono,''), u.FechaRegistro
+                         FROM MiembrosGimnasio m
+                         INNER JOIN Usuarios u ON m.UsuarioId = u.Id
+                         ORDER BY u.NombreCompleto";
                 using (var cmd = new SqlCommand(query, conn))
                 using (var reader = cmd.ExecuteReader())
                 {
@@ -109,9 +111,10 @@ namespace ProgramacionV.Controllers
             using (var conn = new SqlConnection(GetConnectionString()))
             {
                 conn.Open();
-                string query = @"SELECT Id, Nombre, ISNULL(Dni,''), Email,
-                                        ISNULL(Telefono,''), FechaRegistro
-                                 FROM MiembrosGimnasio WHERE Id = @Id";
+                string query = @"SELECT m.Id, u.NombreCompleto, u.Dni, u.Email, u.Telefono, u.FechaRegistro
+                                 FROM MiembrosGimnasio m
+                                 INNER JOIN usuarios u ON m.UsuarioId = u.Id
+                                 WHERE m.Id = @Id";
                 using (var cmd = new SqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@Id", id);
@@ -152,16 +155,16 @@ namespace ProgramacionV.Controllers
 
                 string dniAnterior = "";
                 using (var cmd = new SqlCommand(
-                    "SELECT ISNULL(Dni,'') FROM MiembrosGimnasio WHERE Id=@Id", conn))
+                    "SELECT ISNULL(u.Dni,'') FROM MiembrosGimnasio mg INNER JOIN Usuarios u ON mg.UsuarioId = u.Id WHERE mg.Id=@Id", conn))
                 {
                     cmd.Parameters.AddWithValue("@Id", model.Id);
                     dniAnterior = (string)(cmd.ExecuteScalar() ?? "");
                 }
 
-                using (var cmd = new SqlCommand(@"UPDATE MiembrosGimnasio
-                    SET Nombre=@Nombre, Dni=@Dni, Email=@Email,
+                using (var cmd = new SqlCommand(@"UPDATE Usuarios
+                    SET NombreCompleto=@Nombre, Dni=@Dni, Email=@Email,
                         Telefono=@Telefono, FechaRegistro=@FechaRegistro
-                    WHERE Id=@Id", conn))
+                    WHERE Id=(SELECT UsuarioId FROM MiembrosGimnasio WHERE Id=@Id)", conn))
                 {
                     cmd.Parameters.AddWithValue("@Nombre", model.Nombre);
                     cmd.Parameters.AddWithValue("@Dni", model.Dni);
@@ -197,7 +200,7 @@ namespace ProgramacionV.Controllers
 
                 string dni = "";
                 using (var cmd = new SqlCommand(
-                    "SELECT ISNULL(Dni,'') FROM MiembrosGimnasio WHERE Id=@Id", conn))
+                    "SELECT ISNULL(u.Dni,'') FROM MiembrosGimnasio mg INNER JOIN Usuarios u ON mg.UsuarioId = u.Id WHERE mg.Id=@Id", conn))
                 {
                     cmd.Parameters.AddWithValue("@Id", id);
                     dni = (string)(cmd.ExecuteScalar() ?? "");
@@ -231,8 +234,8 @@ namespace ProgramacionV.Controllers
             using (var conn = new SqlConnection(GetConnectionString()))
             {
                 conn.Open();
-                string sql = "SELECT COUNT(*) FROM MiembrosGimnasio WHERE Dni=@Dni";
-                if (excludeId.HasValue) sql += " AND Id<>@ExcludeId";
+                string sql = "SELECT COUNT(*) FROM MiembrosGimnasio mg INNER JOIN Usuarios u ON mg.UsuarioId = u.Id WHERE u.Dni=@Dni";
+                if (excludeId.HasValue) sql += " AND mg.Id<>@ExcludeId";
                 using (var cmd = new SqlCommand(sql, conn))
                 {
                     cmd.Parameters.AddWithValue("@Dni", dni);

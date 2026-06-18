@@ -1,78 +1,78 @@
-﻿@model List<ProgramacionV.Models.ActividadViewModel>
+@model List<ActividadViewModel>
+
 @{
     ViewData["Title"] = "Actividades";
-    var mensaje = Context.Session.GetString("MensajeExito");
 }
 
-<div class="row justify-content-center">
-    <div class="col-lg-11">
-        <div class="modern-card">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div>
-                    <h2 class="fw-bold mb-1">Actividades</h2>
-                    <p class="text-muted mb-0">Actividades ofrecidas por los profesores</p>
-                </div>
-                <a asp-controller="Actividad" asp-action="Create" class="btn btn-dark btn-modern">
-                    <i class="fa-solid fa-plus me-2"></i>Nueva Actividad
-                </a>
-            </div>
+<div class="container mt-4">
+    @if (ViewBag.MensajeExito != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @ViewBag.MensajeExito
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
 
-            @if (!string.IsNullOrEmpty(mensaje))
-            {
-                <div class="alert alert-success border-0 rounded-4 mb-4">
-                    <i class="fa-solid fa-circle-check me-2"></i>@mensaje
-                </div>
-                Context.Session.Remove("MensajeExito");
-            }
-
-            @if (Model.Count == 0)
-            {
-                <div class="text-center py-5 text-muted">
-                    <i class="fa-solid fa-dumbbell fa-3x mb-3"></i>
-                    <p>No hay actividades registradas aún.</p>
-                </div>
-            }
-            else
-            {
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle">
-                        <thead class="table-light">
-                            <tr>
-                                <th>#</th>
-                                <th>Actividad</th>
-                                <th>Profesor</th>
-                                <th>Descripción</th>
-                                <th>Horario</th>
-                                <th class="text-end">Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var a in Model)
-                            {
-                                <tr>
-                                    <td>@a.Id</td>
-                                    <td class="fw-semibold">@a.Nombre</td>
-                                   
-                                    <td class="text-muted small">@a.Descripcion</td>
-                                    <td><span class="badge bg-secondary">@a.Horario</span></td>
-                                    <td class="text-end">
-                                        <a asp-action="Edit" asp-route-id="@a.Id"
-                                               class="btn btn-sm btn-outline-dark btn-modern me-1">
-                                            <i class="fa-solid fa-pen-to-square"></i>
-                                        </a>
-                                        <form asp-action="Delete" asp-route-id="@a.Id" method="post" class="d-inline"
-                                              onsubmit="return confirm('¿Eliminar esta actividad?')">
-                                            <button type="submit" class="btn btn-sm btn-outline-danger btn-modern">
-                                                <i class="fa-solid fa-trash"></i>
-                                            </button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-            }
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <h2>Actividades del Gimnasio</h2>
+        </div>
+        <div class="col-md-6 text-end">
+            <a href="@Url.Action("Create")" class="btn btn-primary">+ Nueva Actividad</a>
         </div>
     </div>
+
+    
+    @if (Model.Count > 0)
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Inicio</th>
+                        <th>Fin</th>
+                        <th>Profesor</th>
+                        <th>Horario</th>
+                        <th>Inscritos</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var actividad in Model)
+                    {
+                        <tr>
+                            <td><strong>@actividad.Nombre</strong></td>
+                            <td>@actividad.Descripcion</td>
+                            <td>@actividad.HorarioInicio.ToString(@"hh\:mm")</td>
+                            <td>@actividad.HorarioFin.ToString(@"hh\:mm")</td>
+                            <td>
+                                <span class="badge bg-info">@actividad.NombreProfesor</span>
+                            </td>
+                            <td>@actividad.Horario</td>
+                            <td>
+                                <span class="badge bg-success">@actividad.TotalInscritos</span>
+                            </td>
+                            <td>
+                                <a href="@Url.Action("Edit", new { id = actividad.Id })" 
+                                   class="btn btn-sm btn-warning">Editar</a>
+                                <form method="post" action="@Url.Action("Delete")" style="display:inline;">
+                                    <input type="hidden" name="id" value="@actividad.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger" 
+                                            onclick="return confirm('¿Confirmar eliminación?')">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No hay actividades registradas. <a href="@Url.Action("Create")">Crear una nueva</a>
+        </div>
+    }
 </div>

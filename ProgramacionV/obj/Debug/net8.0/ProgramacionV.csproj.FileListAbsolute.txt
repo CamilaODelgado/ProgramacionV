@@ -75,3 +75,4 @@ C:\Users\Camila\source\repos\ProgramacionV\ProgramacionV\obj\Debug\net8.0\Progra
 C:\Users\Camila\source\repos\ProgramacionV\ProgramacionV\obj\Debug\net8.0\ProgramacionV.genruntimeconfig.cache
 C:\Users\Camila\source\repos\ProgramacionV\ProgramacionV\obj\Debug\net8.0\ref\ProgramacionV.dll
 C:\Users\Camila\source\repos\ProgramacionV\ProgramacionV\bin\Debug\net8.0\BCrypt-Net-Next.dll
+C:\Users\Camila\source\repos\ProgramacionV\ProgramacionV\obj\Debug\net8.0\ProgramacionV.sourcelink.json

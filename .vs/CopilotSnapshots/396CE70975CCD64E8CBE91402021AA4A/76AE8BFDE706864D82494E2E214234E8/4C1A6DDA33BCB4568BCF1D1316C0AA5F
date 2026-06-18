@@ -1,0 +1,79 @@
+﻿@model ActividadViewModel
+
+@{
+    ViewData["Title"] = "Editar Actividad";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>Editar Actividad</h4>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <form method="post">
+                        <input type="hidden" name="Id" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label for="Nombre" class="form-label">Nombre de la Actividad</label>
+                            <input type="text" class="form-control" id="Nombre" name="Nombre" 
+                                   asp-for="Nombre" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Descripcion" class="form-label">Descripción</label>
+                            <textarea class="form-control" id="Descripcion" name="Descripcion" 
+                                      asp-for="Descripcion" rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="HorarioInicio" class="form-label">Hora de Inicio</label>
+                            <input type="time" class="form-control" id="HorarioInicio" 
+                                   name="HorarioInicio" asp-for="HorarioInicio" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="HorarioFin" class="form-label">Hora de Fin</label>
+                            <input type="time" class="form-control" id="HorarioFin" 
+                                   name="HorarioFin" asp-for="HorarioFin" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ProfesorId" class="form-label">Profesor</label>
+                            <select id="ProfesorId" name="ProfesorId" class="form-control" 
+                                    asp-for="ProfesorId" required>
+                                <option value="">-- Seleccionar Profesor --</option>
+                                @foreach (var profesor in ViewBag.Profesores)
+                                {
+                                    <option value="@profesor.Id" 
+                                            selected="@(profesor.Id == Model.ProfesorId ? "selected" : "")">
+                                        @profesor.Nombre
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Horario" class="form-label">Horario (Ej: Lunes y Miércoles)</label>
+                            <input type="text" class="form-control" id="Horario" name="Horario" 
+                                   asp-for="Horario">
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary flex-grow-1">Guardar Cambios</button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary flex-grow-1">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

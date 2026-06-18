@@ -1,0 +1,298 @@
+﻿@model ActividadViewModel
+
+@{
+    ViewData["Title"] = "Nueva Actividad";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="hz-modern-card">
+
+            <div class="mb-4">
+                <h2 class="hz-card-main-title fw-bold mb-1">Nueva Actividad</h2>
+                <p class="hz-card-main-subtitle text-muted mb-0">
+                    Los días disponibles son lunes a viernes, en el horario 06:00 – 22:00.
+                </p>
+            </div>
+
+            <hr class="hz-divider mb-4" />
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="hz-alert-create hz-alert-danger mb-4">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i>@ViewBag.Error
+                </div>
+            }
+
+            <form asp-action="Create" asp-controller="Actividad" method="post">
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Nombre" class="hz-form-label-create fw-semibold">
+                            Nombre de la Actividad
+                        </label>
+                        <input asp-for="Nombre" class="hz-form-control-create"
+                               placeholder="Ej: Yoga, Pilates, Crossfit..." />
+                        <div class="hz-form-text">Escribí el nombre libremente.</div>
+                        <span asp-validation-for="Nombre" class="hz-text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Descripcion" class="hz-form-label-create fw-semibold">Descripción</label>
+                        <input asp-for="Descripcion" class="hz-form-control-create"
+                               placeholder="Breve descripción opcional" />
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="HorarioInicio" class="hz-form-label-create fw-semibold">
+                            Hora de Inicio
+                        </label>
+                        <input type="time" asp-for="HorarioInicio" class="hz-form-control-create"
+                               min="06:00" max="22:00" />
+                        <div class="hz-form-text">Entre 06:00 y 22:00</div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="HorarioFin" class="hz-form-label-create fw-semibold">
+                            Hora de Fin
+                        </label>
+                        <input type="time" asp-for="HorarioFin" class="hz-form-control-create"
+                               min="06:00" max="22:00" />
+                        <div class="hz-form-text">Entre 06:00 y 22:00</div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="ProfesorId" class="hz-form-label-create fw-semibold">
+                            Profesor Responsable
+                        </label>
+                        <select asp-for="ProfesorId" class="hz-form-control-create hz-form-select-create">
+                            <option value="">-- Selecciona un profesor --</option>
+                            @foreach (var profesor in ViewBag.Profesores)
+                            {
+                                <option value="@profesor.Id">@profesor.Nombre</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Horario" class="hz-form-label-create fw-semibold">
+                            Días
+                            <span class="hz-badge hz-badge-info ms-1">Lun–Vie</span>
+                        </label>
+                        <input asp-for="Horario" class="hz-form-control-create"
+                               placeholder="Ej: Lunes y Miércoles, Martes y Jueves" />
+                        <div class="hz-form-text">Especifica los días de la actividad.</div>
+                    </div>
+
+                </div>
+
+                <div class="hz-border-divider pt-4 mt-2">
+                    <div class="d-flex gap-3 justify-content-end">
+                        <a asp-action="Index" class="btn hz-btn-outline-modern">
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn hz-btn-submit-modern">
+                            <i class="fa-solid fa-floppy-disk me-2"></i>Guardar Actividad
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style>
+    .hz-modern-card {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(99,102,241,0.25);
+        border-radius: 16px;
+        padding: 32px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+
+    .hz-card-main-title {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 8px;
+    }
+
+    .hz-card-main-subtitle {
+        font-size: 0.95rem;
+        color: rgba(255,255,255,0.5);
+    }
+
+    .hz-divider {
+        border-color: rgba(99,102,241,0.15);
+    }
+
+    .hz-alert-create {
+        padding: 14px 16px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        animation: slideDown 0.3s ease-out;
+    }
+
+    .hz-alert-danger {
+        background: rgba(239,68,68,0.15);
+        border: 1px solid rgba(239,68,68,0.3);
+        color: #fca5a5;
+    }
+
+    @@keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hz-form-label-create {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: rgba(255,255,255,0.85);
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .hz-form-control-create {
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(99,102,241,0.25);
+        border-radius: 10px;
+        padding: 11px 14px;
+        color: white;
+        font-size: 0.9rem;
+        font-family: inherit;
+        width: 100%;
+        transition: all 0.25s;
+    }
+
+    .hz-form-control-create::placeholder {
+        color: rgba(255,255,255,0.3);
+    }
+
+    .hz-form-control-create:focus {
+        outline: none;
+        background: rgba(99,102,241,0.1);
+        border-color: rgba(99,102,241,0.6);
+        box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+        color: white;
+    }
+
+    .hz-form-control-create:disabled {
+        background: rgba(255,255,255,0.04);
+        color: rgba(255,255,255,0.4);
+        cursor: not-allowed;
+    }
+
+    .hz-form-select-create {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23818cf8' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        padding-right: 36px;
+        cursor: pointer;
+    }
+
+    .hz-form-select-create option {
+        background: #1f2937;
+        color: white;
+        padding: 8px;
+    }
+
+    .hz-form-text {
+        font-size: 0.8rem;
+        color: rgba(255,255,255,0.4);
+        margin-top: 6px;
+    }
+
+    .hz-text-danger {
+        color: #fca5a5;
+        font-size: 0.85rem;
+        display: block;
+        margin-top: 4px;
+    }
+
+    .hz-badge {
+        display: inline-block;
+        border-radius: 20px;
+        padding: 4px 10px;
+        font-size: 0.68rem;
+        font-weight: 700;
+    }
+
+    .hz-badge-info {
+        background: rgba(99,102,241,0.2);
+        border: 1px solid rgba(99,102,241,0.4);
+        color: #a5b4fc;
+    }
+
+    .hz-border-divider {
+        border-top: 1px solid rgba(99,102,241,0.15);
+    }
+
+    .hz-btn-outline-modern {
+        background: rgba(255,255,255,0.08);
+        color: rgba(255,255,255,0.7);
+        border: 1.5px solid rgba(255,255,255,0.15);
+        border-radius: 10px;
+        padding: 11px 22px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+        text-decoration: none;
+    }
+
+    .hz-btn-outline-modern:hover {
+        background: rgba(255,255,255,0.12);
+        color: white;
+        border-color: rgba(99,102,241,0.4);
+    }
+
+    .hz-btn-submit-modern {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 11px 22px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+        box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+        cursor: pointer;
+    }
+
+    .hz-btn-submit-modern:hover {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(99,102,241,0.5);
+    }
+
+    .hz-btn-submit-modern:active {
+        transform: translateY(0);
+    }
+
+    @@media (max-width: 768px) {
+        .hz-modern-card {
+            padding: 24px;
+        }
+
+        .hz-card-main-title {
+            font-size: 1.4rem;
+        }
+    }
+</style>

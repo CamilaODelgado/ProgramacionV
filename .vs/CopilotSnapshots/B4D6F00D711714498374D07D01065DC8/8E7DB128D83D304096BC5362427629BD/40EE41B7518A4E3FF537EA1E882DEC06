@@ -1,0 +1,133 @@
+﻿@model ProgramacionV.Models.ActividadViewModel
+@{
+    ViewData["Title"] = "Editar Actividad";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="modern-card">
+
+            <div class="mb-4">
+                <h2 class="fw-bold mb-1">Editar Actividad</h2>
+                <p class="text-muted mb-0">
+                    Los días disponibles son lunes a viernes, en el horario 06:00 – 22:00.
+                </p>
+            </div>
+
+            <hr class="mb-4" />
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger border-0 rounded-4 mb-4">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i>@ViewBag.Error
+                </div>
+            }
+
+            <form asp-action="Edit" asp-controller="Actividad" method="post">
+                <input asp-for="Id" type="hidden" />
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Nombre" class="form-label fw-semibold">
+                            Nombre de la Actividad
+                        </label>
+                        <input asp-for="Nombre" class="form-control"
+                               placeholder="Ej: Yoga, Pilates, Crossfit..." />
+                        <div class="form-text">Escribí el nombre libremente.</div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Descripcion" class="form-label fw-semibold">Descripción</label>
+                        <input asp-for="Descripcion" class="form-control" />
+                    </div>
+
+                    <div class="col-12 mb-4">
+                        <label asp-for="Horario" class="form-label fw-semibold">
+                            Horario
+                            <span class="badge bg-warning text-dark ms-1" style="font-size:0.68rem;">
+                                Lun–Vie · 06:00–22:00
+                            </span>
+                        </label>
+
+                        <div class="d-flex gap-2 mb-2">
+                            <select id="selDia" class="form-control">
+                                <option value="">Día</option>
+                                <option>Lunes</option>
+                                <option>Martes</option>
+                                <option>Miércoles</option>
+                                <option>Jueves</option>
+                                <option>Viernes</option>
+                            </select>
+                            <input type="time" id="selHora" class="form-control"
+                                   min="06:00" max="22:00" />
+                            <button type="button"
+                                    class="btn btn-outline-secondary btn-modern px-3"
+                                    onclick="agregarHorario()">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+
+                        <input asp-for="Horario" class="form-control" id="inputHorario"
+                               placeholder="Se completará al agregar días y horas" />
+                        <div class="form-text">
+                            Podés modificar el texto directamente o usar el selector.
+                            <a href="#" onclick="limpiarHorario(); return false;"
+                               class="text-danger ms-1">Limpiar</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="border-top pt-4 mt-2">
+                    <div class="d-flex gap-3 justify-content-end">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-modern">
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-dark btn-modern">
+                            <i class="fa-solid fa-floppy-disk me-2"></i>Guardar Cambios
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function agregarHorario() {
+            const dia  = document.getElementById('selDia').value;
+            const hora = document.getElementById('selHora').value;
+
+            if (!dia || !hora) { alert('Seleccioná un día y una hora.'); return; }
+
+            const [h, m] = hora.split(':').map(Number);
+            if (h < 6 || h > 22 || (h === 22 && m > 0)) {
+                alert('El horario debe estar entre las 06:00 y las 22:00.');
+                return;
+            }
+
+            const horaFmt = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+            const input   = document.getElementById('inputHorario');
+            const actual  = input.value.trim();
+            const nuevo   = dia + ' ' + horaFmt;
+
+            if (actual.toLowerCase().includes(dia.toLowerCase())) {
+                alert('Ya agregaste ' + dia + '. Elegí otro día o limpiá el horario.');
+                return;
+            }
+
+            input.value = actual ? actual + ' | ' + nuevo : nuevo;
+            document.getElementById('selDia').value  = '';
+            document.getElementById('selHora').value = '';
+        }
+
+        function limpiarHorario() {
+            document.getElementById('inputHorario').value = '';
+            document.getElementById('selDia').value  = '';
+            document.getElementById('selHora').value = '';
+        }
+    </script>
+}

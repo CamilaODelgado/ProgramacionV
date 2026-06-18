@@ -1,0 +1,334 @@
+﻿@model ActividadViewModel
+
+@{
+    ViewData["Title"] = "Crear Actividad";
+}
+
+<div class="container hz-form-section">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="hz-form-card">
+                <div class="hz-form-header">
+                    <div class="hz-form-icon-wrap">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <h2 class="hz-form-title">Nueva Actividad</h2>
+                    <p class="hz-form-subtitle">Crea una nueva actividad y asignala a un profesor</p>
+                </div>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="hz-alert hz-alert-error">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>@ViewBag.Error</span>
+                    </div>
+                }
+
+                <form method="post" class="hz-form">
+                    <div class="hz-form-group">
+                        <label for="Nombre" class="hz-form-label">
+                            <span>Nombre de la Actividad</span>
+                            <span class="hz-required">*</span>
+                        </label>
+                        <input type="text" class="hz-form-input" id="Nombre" name="Nombre" 
+                               asp-for="Nombre" placeholder="Ej: Yoga, Pilates, Crossfit..." required>
+                    </div>
+
+                    <div class="hz-form-group">
+                        <label for="Descripcion" class="hz-form-label">Descripción</label>
+                        <textarea class="hz-form-input hz-form-textarea" id="Descripcion" name="Descripcion" 
+                                  asp-for="Descripcion" rows="3" placeholder="Describe brevemente la actividad..."></textarea>
+                    </div>
+
+                    <div class="hz-form-row">
+                        <div class="hz-form-group">
+                            <label for="HorarioInicio" class="hz-form-label">
+                                <span>Hora de Inicio</span>
+                                <span class="hz-required">*</span>
+                            </label>
+                            <input type="time" class="hz-form-input" id="HorarioInicio" 
+                                   name="HorarioInicio" asp-for="HorarioInicio" required>
+                        </div>
+
+                        <div class="hz-form-group">
+                            <label for="HorarioFin" class="hz-form-label">
+                                <span>Hora de Fin</span>
+                                <span class="hz-required">*</span>
+                            </label>
+                            <input type="time" class="hz-form-input" id="HorarioFin" 
+                                   name="HorarioFin" asp-for="HorarioFin" required>
+                        </div>
+                    </div>
+
+                    <div class="hz-form-group">
+                        <label for="ProfesorId" class="hz-form-label">
+                            <span>Profesor Responsable</span>
+                            <span class="hz-required">*</span>
+                        </label>
+                        <select id="ProfesorId" name="ProfesorId" class="hz-form-input hz-form-select" 
+                                asp-for="ProfesorId" required>
+                            <option value="">-- Selecciona un profesor --</option>
+                            @foreach (var profesor in ViewBag.Profesores)
+                            {
+                                <option value="@profesor.Id">@profesor.Nombre</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="hz-form-group">
+                        <label for="Horario" class="hz-form-label">Días y horario</label>
+                        <input type="text" class="hz-form-input" id="Horario" name="Horario" 
+                               asp-for="Horario" placeholder="Ej: Lunes y Miércoles, Martes y Jueves">
+                    </div>
+
+                    <div class="hz-form-actions">
+                        <button type="submit" class="hz-btn-submit">
+                            <i class="fa-solid fa-check me-2"></i>Crear Actividad
+                        </button>
+                        <a href="@Url.Action("Index")" class="hz-btn-cancel">
+                            <i class="fa-solid fa-times me-2"></i>Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hz-form-section {
+        padding: 40px 0;
+        min-height: calc(100vh - 200px);
+        display: flex;
+        align-items: center;
+    }
+
+    .hz-form-card {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(99,102,241,0.25);
+        border-radius: 20px;
+        padding: 40px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        animation: slideUp 0.4s ease-out;
+    }
+
+    @@keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hz-form-header {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .hz-form-icon-wrap {
+        width: 56px;
+        height: 56px;
+        background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.2));
+        border: 1px solid rgba(99,102,241,0.3);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: #818cf8;
+        margin: 0 auto 16px;
+    }
+
+    .hz-form-title {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: white;
+        margin: 0 0 8px;
+    }
+
+    .hz-form-subtitle {
+        font-size: 0.875rem;
+        color: rgba(255,255,255,0.5);
+        margin: 0;
+    }
+
+    .hz-alert {
+        padding: 14px 16px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.9rem;
+        animation: shake 0.3s ease-out;
+    }
+
+    .hz-alert-error {
+        background: rgba(239,68,68,0.15);
+        border: 1px solid rgba(239,68,68,0.3);
+        color: #fca5a5;
+    }
+
+    .hz-alert i {
+        font-size: 1.1rem;
+    }
+
+    @@keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+
+    .hz-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .hz-form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .hz-form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .hz-form-label {
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: rgba(255,255,255,0.8);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .hz-required {
+        color: #f87171;
+    }
+
+    .hz-form-input {
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(99,102,241,0.25);
+        border-radius: 10px;
+        padding: 11px 14px;
+        color: white;
+        font-size: 0.9rem;
+        font-family: inherit;
+        transition: all 0.25s;
+    }
+
+    .hz-form-input::placeholder {
+        color: rgba(255,255,255,0.3);
+    }
+
+    .hz-form-input:focus {
+        outline: none;
+        background: rgba(99,102,241,0.1);
+        border-color: rgba(99,102,241,0.6);
+        box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+    }
+
+    .hz-form-textarea {
+        resize: vertical;
+        min-height: 90px;
+    }
+
+    .hz-form-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23818cf8' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 32px;
+        cursor: pointer;
+    }
+
+    .hz-form-select option {
+        background: #1f2937;
+        color: white;
+        padding: 8px;
+    }
+
+    .hz-form-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 8px;
+    }
+
+    .hz-btn-submit,
+    .hz-btn-cancel {
+        flex: 1;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hz-btn-submit {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+    }
+
+    .hz-btn-submit:hover {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(99,102,241,0.5);
+    }
+
+    .hz-btn-submit:active {
+        transform: translateY(0);
+    }
+
+    .hz-btn-cancel {
+        background: rgba(255,255,255,0.08);
+        color: rgba(255,255,255,0.7);
+        border: 1.5px solid rgba(255,255,255,0.15);
+    }
+
+    .hz-btn-cancel:hover {
+        background: rgba(255,255,255,0.12);
+        color: white;
+        border-color: rgba(99,102,241,0.4);
+    }
+
+    @@media (max-width: 768px) {
+        .hz-form-section {
+            padding: 20px 0;
+            min-height: auto;
+        }
+
+        .hz-form-card {
+            padding: 28px 20px;
+            margin: 20px 0;
+        }
+
+        .hz-form-title {
+            font-size: 1.3rem;
+        }
+
+        .hz-form-row {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .hz-form-actions {
+            flex-direction: column;
+        }
+    }
+</style>

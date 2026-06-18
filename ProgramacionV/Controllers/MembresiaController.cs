@@ -24,10 +24,11 @@ namespace ProgramacionV.Controllers
             {
                 conn.Open();
                 string query = @"
-                    SELECT m.Id, m.MiembroId, mg.Nombre, m.Tipo, m.Estado, m.FechaVencimiento
-                    FROM Membresias m
-                    INNER JOIN MiembrosGimnasio mg ON m.MiembroId = mg.Id
-                    ORDER BY mg.Nombre";
+                    SELECT mem.Id, mem.MiembroId, u.NombreCompleto, mem.Tipo, mem.Estado, mem.FechaVencimiento
+                    FROM Membresias mem
+                    INNER JOIN MiembrosGimnasio mg ON mem.MiembroId = mg.Id
+                    INNER JOIN Usuarios u ON mg.UsuarioId = u.Id
+                    ORDER BY u.NombreCompleto";
 
                 using (var cmd = new SqlCommand(query, conn))
                 using (var reader = cmd.ExecuteReader())
@@ -154,7 +155,12 @@ namespace ProgramacionV.Controllers
             using (var conn = new SqlConnection(GetConnectionString()))
             {
                 conn.Open();
-                using (var cmd = new SqlCommand("SELECT Id, Nombre FROM MiembrosGimnasio ORDER BY Nombre", conn))
+                string query = @"
+                    SELECT mg.Id, u.NombreCompleto
+                    FROM MiembrosGimnasio mg
+                    INNER JOIN Usuarios u ON mg.UsuarioId = u.Id
+                    ORDER BY u.NombreCompleto";
+                using (var cmd = new SqlCommand(query, conn))
                 using (var reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())

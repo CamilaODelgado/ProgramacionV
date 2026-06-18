@@ -1,0 +1,73 @@
+﻿@model List<ActividadViewModel>
+
+@{
+    ViewData["Title"] = "Actividades";
+}
+
+<div class="container mt-4">
+    @if (ViewBag.MensajeExito != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @ViewBag.MensajeExito
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <h2>Actividades del Gimnasio</h2>
+        </div>
+        <div class="col-md-6 text-end">
+            <a href="@Url.Action("Create")" class="btn btn-primary">+ Nueva Actividad</a>
+        </div>
+    </div>
+
+    @if (Model.Count > 0)
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Inicio</th>
+                        <th>Fin</th>
+                        <th>Profesor</th>
+                        <th>Horario</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var actividad in Model)
+                    {
+                        <tr>
+                            <td><strong>@actividad.Nombre</strong></td>
+                            <td>@actividad.Descripcion</td>
+                            <td>@actividad.HorarioInicio.ToString(@"hh\:mm")</td>
+                            <td>@actividad.HorarioFin.ToString(@"hh\:mm")</td>
+                            <td>
+                                <span class="badge bg-info">@actividad.NombreProfesor</span>
+                            </td>
+                            <td>@actividad.Horario</td>
+                            <td>
+                                <a href="@Url.Action("Edit", new { id = actividad.Id })" 
+                                   class="btn btn-sm btn-warning">Editar</a>
+                                <form method="post" action="@Url.Action("Delete")" style="display:inline;">
+                                    <input type="hidden" name="id" value="@actividad.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger" 
+                                            onclick="return confirm('¿Confirmar eliminación?')">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No hay actividades registradas. <a href="@Url.Action("Create")">Crear una nueva</a>
+        </div>
+    }
+</div>

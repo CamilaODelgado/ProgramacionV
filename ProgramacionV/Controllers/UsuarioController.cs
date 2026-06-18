@@ -167,6 +167,21 @@ namespace ProgramacionV.Controllers
                     }
                 }
 
+                // Validar email único
+                if (!string.IsNullOrWhiteSpace(model.Email))
+                {
+                    using (var cmdEmail = new SqlCommand(
+                        "SELECT COUNT(*) FROM Usuarios WHERE Email=@Email", conn))
+                    {
+                        cmdEmail.Parameters.AddWithValue("@Email", model.Email);
+                        if ((int)cmdEmail.ExecuteScalar()! > 0)
+                        {
+                            ViewBag.Error = $"El email '{model.Email}' ya está registrado.";
+                            return View(model);
+                        }
+                    }
+                }
+
                 string passwordHash = BCrypt.Net.BCrypt.HashPassword(model.Password);
 
                 // Insertar en Usuarios
@@ -193,50 +208,56 @@ namespace ProgramacionV.Controllers
                 // Insertar en tabla según rol
                 if (model.Rol == "Miembro" || model.Rol == "Administrador")
                 {
-                    int existeMiembro = 0;
-                    if (!string.IsNullOrWhiteSpace(model.Dni))
+                    // Obtener el ID del usuario creado
+                    int usuarioId = 0;
+                    using (var cmdGetId = new SqlCommand(
+                        "SELECT Id FROM Usuarios WHERE Usuario=@Usuario", conn))
                     {
-                        using (var cmdM = new SqlCommand(
-                            "SELECT COUNT(*) FROM MiembrosGimnasio WHERE Dni=@Dni", conn))
-                        {
-                            cmdM.Parameters.AddWithValue("@Dni", model.Dni);
-                            existeMiembro = (int)cmdM.ExecuteScalar()!;
-                        }
+                        cmdGetId.Parameters.AddWithValue("@Usuario", model.Username);
+                        var result = cmdGetId.ExecuteScalar();
+                        if (result != null) usuarioId = (int)result;
                     }
 
-                    if (existeMiembro == 0)
+                    // Verificar si ya existe como miembro
+                    if (usuarioId > 0)
                     {
-                        using (var cmdM = new SqlCommand(@"INSERT INTO MiembrosGimnasio
-                            (Nombre, Dni, Email, Telefono, FechaRegistro, Contrasena)
-                            VALUES
-                            (@Nombre, @Dni, @Email, @Telefono, @FechaRegistro, @Contrasena)",
-                            conn))
+                        int existeMiembro = 0;
+                        using (var cmdM = new SqlCommand(
+                            "SELECT COUNT(*) FROM MiembrosGimnasio WHERE UsuarioId=@UsuarioId", conn))
                         {
-                            cmdM.Parameters.AddWithValue("@Nombre",
-                                !string.IsNullOrEmpty(model.NombreCompleto)
-                                    ? model.NombreCompleto : model.Username);
-                            cmdM.Parameters.AddWithValue("@Dni", model.Dni ?? "");
-                            cmdM.Parameters.AddWithValue("@Email", model.Email ?? "");
-                            cmdM.Parameters.AddWithValue("@Telefono", model.Telefono ?? "");
-                            cmdM.Parameters.AddWithValue("@FechaRegistro", model.FechaRegistro);
-                            cmdM.Parameters.AddWithValue("@Contrasena", passwordHash);
-                            cmdM.ExecuteNonQuery();
+                            cmdM.Parameters.AddWithValue("@UsuarioId", usuarioId);
+                            existeMiembro = (int)cmdM.ExecuteScalar()!;
+                        }
+
+                        if (existeMiembro == 0)
+                        {
+                            using (var cmdM = new SqlCommand(
+                                "INSERT INTO MiembrosGimnasio (UsuarioId) VALUES (@UsuarioId)", conn))
+                            {
+                                cmdM.Parameters.AddWithValue("@UsuarioId", usuarioId);
+                                cmdM.ExecuteNonQuery();
+                            }
                         }
                     }
                 }
                 else if (model.Rol == "Profesor")
                 {
-                    using (var cmdP = new SqlCommand(@"INSERT INTO Profesores
-                        (Nombre, Email, Especialidad)
-                        VALUES (@Nombre, @Email, @Especialidad)",
-                        conn))
+                    // Obtener el ID del usuario creado
+                    using (var cmdGetId = new SqlCommand(
+                        "SELECT Id FROM Usuarios WHERE Usuario=@Usuario", conn))
                     {
-                        cmdP.Parameters.AddWithValue("@Nombre",
-                            !string.IsNullOrEmpty(model.NombreCompleto)
-                                ? model.NombreCompleto : model.Username);
-                        cmdP.Parameters.AddWithValue("@Email", model.Email ?? "");
-                        cmdP.Parameters.AddWithValue("@Especialidad", "");
-                        cmdP.ExecuteNonQuery();
+                        cmdGetId.Parameters.AddWithValue("@Usuario", model.Username);
+                        var usuarioId = cmdGetId.ExecuteScalar();
+
+                        if (usuarioId != null)
+                        {
+                            using (var cmdP = new SqlCommand(
+                                "INSERT INTO Profesores (usuarioId) VALUES (@usuarioId)", conn))
+                            {
+                                cmdP.Parameters.AddWithValue("@usuarioId", usuarioId);
+                                cmdP.ExecuteNonQuery();
+                            }
+                        }
                     }
                 }
             }

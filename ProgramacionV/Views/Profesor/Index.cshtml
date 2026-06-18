@@ -41,7 +41,6 @@
                                 <th>#</th>
                                 <th>Nombre</th>
                                 <th>Email</th>
-                                <th>Especialidad</th>
                                 <th class="text-end">Acciones</th>
                             </tr>
                         </thead>
@@ -52,7 +51,6 @@
                                     <td>@p.Id</td>
                                     <td class="fw-semibold">@p.Nombre</td>
                                     <td>@p.Email</td>
-                                    <td><span class="badge bg-dark">@p.Especialidad</span></td>
                                     <td class="text-end">
                                         <a asp-action="Edit" asp-route-id="@p.Id"
                                                class="btn btn-sm btn-outline-dark btn-modern me-1">

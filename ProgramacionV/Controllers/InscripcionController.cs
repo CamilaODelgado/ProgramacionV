@@ -24,15 +24,16 @@ namespace ProgramacionV.Controllers
             {
                 conn.Open();
                 string query = @"
-                    SELECT i.Id, i.MiembroId, mg.Nombre, 
+                    SELECT i.Id, i.MiembroId, u.NombreCompleto, 
                            i.ActividadId,
                            a.Nombre, 
-                           ISNULL(a.Horario,''), i.FechaInscripcion
+                           a.Horario, i.FechaInscripcion
                     FROM Inscripciones i
                     INNER JOIN MiembrosGimnasio mg ON i.MiembroId  = mg.Id
+                    INNER JOIN Usuarios u ON mg.UsuarioId = u.Id
                     INNER JOIN Actividades a        ON i.ActividadId = a.Id
-                    
-                    ORDER BY mg.Nombre, a.Nombre";
+
+                    ORDER BY u.NombreCompleto, a.Nombre";
 
                 using (var cmd = new SqlCommand(query, conn))
                 using (var reader = cmd.ExecuteReader())
@@ -46,8 +47,8 @@ namespace ProgramacionV.Controllers
                             NombreMiembro = reader.GetString(2),
                             ActividadId = reader.GetInt32(3),
                             NombreActividad = reader.GetString(4),
-                            HorarioActividad = reader.GetString(6),
-                            FechaInscripcion = reader.GetDateTime(7)
+                            HorarioActividad = reader.GetString(5),
+                            FechaInscripcion = reader.GetDateTime(6)
                         });
                     }
                 }
@@ -100,15 +101,14 @@ namespace ProgramacionV.Controllers
                 }
 
                 string query = @"INSERT INTO Inscripciones
-                    (MiembroId, ActividadId, FechaInscripcion, HorarioActividad)
-                    VALUES (@MiembroId, @ActividadId, @FechaInscripcion, @HorarioActividad)";
+                    (MiembroId, ActividadId, FechaInscripcion)
+                    VALUES (@MiembroId, @ActividadId, @FechaInscripcion)";
 
                 using (var cmd = new SqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@MiembroId", model.MiembroId);
                     cmd.Parameters.AddWithValue("@ActividadId", model.ActividadId);
                     cmd.Parameters.AddWithValue("@FechaInscripcion", model.FechaInscripcion);
-                    cmd.Parameters.AddWithValue("@HorarioActividad", horario);
                     cmd.ExecuteNonQuery();
                 }
             }
@@ -207,8 +207,10 @@ namespace ProgramacionV.Controllers
             {
                 conn.Open();
                 using (var cmd = new SqlCommand(
-                    "SELECT Id, Nombre, ISNULL(Dni,'') " +
-                    "FROM MiembrosGimnasio ORDER BY Nombre", conn))
+                    "SELECT m.Id, u.NombreCompleto, ISNULL(u.Dni,'') " +
+                    "FROM MiembrosGimnasio m " +
+                    "INNER JOIN Usuarios u ON m.UsuarioId = u.Id " +
+                    "ORDER BY u.NombreCompleto", conn))
                 using (var reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())

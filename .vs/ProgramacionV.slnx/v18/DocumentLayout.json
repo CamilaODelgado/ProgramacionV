@@ -3,48 +3,48 @@
   "WorkspaceRootPath": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\controllers\\membresiacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\controllers\\membresiacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\controllers\\inscripcioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\controllers\\inscripcioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\inscripcion\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\inscripcion\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\controllers\\miembrogimnasiocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\controllers\\miembrogimnasiocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\inscripcion\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\inscripcion\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\membresia\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\membresia\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\membresia\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\membresia\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\membresia\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\membresia\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\miembrogimnasio\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\miembrogimnasio\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\miembrogimnasio\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\miembrogimnasio\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\miembrogimnasio\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\miembrogimnasio\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\actividad\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\actividad\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\actividad\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\actividad\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\controllers\\actividadcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\controllers\\actividadcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\profesor\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\profesor\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\profesor\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\profesor\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\miembrogimnasio\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\miembrogimnasio\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\usuario\\lista.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -67,26 +67,6 @@
       "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\profesor\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\profesor\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\profesor\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\profesor\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\profesor\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\actividad\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\actividad\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\actividad\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\actividad\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\actividad\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\actividad\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\models\\usuarioviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\models\\usuarioviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -107,40 +87,23 @@
       "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\models\\inscripcionviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\models\\actividadviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\models\\actividadviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\controllers\\profesorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\controllers\\profesorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\controllers\\membresiacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\controllers\\membresiacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\controllers\\miembrogimnasiocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\controllers\\miembrogimnasiocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\controllers\\actividadcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\controllers\\actividadcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\programacionv.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\programacionv.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\models\\actividadviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\models\\actividadviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Camila\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-1906197047\\Edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|c:\\users\\camila\\source\\repos\\programacionv\\programacionv\\views\\actividad\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{64673863-2144-C36F-4D39-B97133214036}|ProgramacionV\\ProgramacionV.csproj|solutionrelative:programacionv\\views\\actividad\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -150,162 +113,136 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Membresia\\Edit.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Membresia\\Edit.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Membresia\\Edit.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\Membresia\\Edit.cshtml",
-              "ViewState": "AgIAABgAAAAAAAAAAAAuwDkAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:10:30.158Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Membresia\\Index.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Membresia\\Index.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Membresia\\Index.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\Membresia\\Index.cshtml",
-              "ViewState": "AgIAADYAAAAAAAAAAAAuwF4AAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:09:15.043Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Inscripcion\\Create.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Inscripcion\\Create.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Inscripcion\\Create.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\Inscripcion\\Create.cshtml",
-              "ViewState": "AgIAAEQAAAAAAAAAAAAAALUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:14:56.195Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Inscripcion\\Index.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Inscripcion\\Index.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Inscripcion\\Index.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\Inscripcion\\Index.cshtml",
-              "ViewState": "AgIAACoAAAAAAAAAAAAAADgAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:14:22.038Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "InscripcionController.cs",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\InscripcionController.cs",
-              "RelativeDocumentMoniker": "ProgramacionV\\Controllers\\InscripcionController.cs",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\InscripcionController.cs",
-              "RelativeToolTip": "ProgramacionV\\Controllers\\InscripcionController.cs",
-              "ViewState": "AgIAAOcAAAAAAAAAAAAiwPUAAAAbAAAAAAAAAA==",
+              "Title": "MembresiaController.cs",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\MembresiaController.cs",
+              "RelativeDocumentMoniker": "ProgramacionV\\Controllers\\MembresiaController.cs",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\MembresiaController.cs",
+              "RelativeToolTip": "ProgramacionV\\Controllers\\MembresiaController.cs",
+              "ViewState": "AgIAAJMAAAAAAAAAAAAqwKMAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-10T21:04:42.815Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Membresia\\Create.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Membresia\\Create.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Membresia\\Create.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\Membresia\\Create.cshtml",
-              "ViewState": "AgIAABgAAAAAAAAAAAAuwDkAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:09:54.216Z",
+              "WhenOpened": "2026-06-18T18:31:26.291Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAJcAAAAAAAAAAAAwwLEAAAAiAAAAAAAAAA==",
+              "Title": "MiembroGimnasioController.cs",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\MiembroGimnasioController.cs",
+              "RelativeDocumentMoniker": "ProgramacionV\\Controllers\\MiembroGimnasioController.cs",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\MiembroGimnasioController.cs",
+              "RelativeToolTip": "ProgramacionV\\Controllers\\MiembroGimnasioController.cs",
+              "ViewState": "AgIAAJ0AAAAAAAAAAAAmwK4AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T18:13:05.712Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "InscripcionController.cs",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\InscripcionController.cs",
+              "RelativeDocumentMoniker": "ProgramacionV\\Controllers\\InscripcionController.cs",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\InscripcionController.cs",
+              "RelativeToolTip": "ProgramacionV\\Controllers\\InscripcionController.cs",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAAAG8AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T18:02:10.957Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Camila\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-1906197047\\Edit.cshtml",
+              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-1906197047\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Camila\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-1906197047\\Edit.cshtml",
+              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-1906197047\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T23:36:55.462Z",
+              "WhenOpened": "2026-06-18T18:00:58.038Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Actividad\\Index.cshtml",
+              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Actividad\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Actividad\\Index.cshtml",
+              "RelativeToolTip": "ProgramacionV\\Views\\Actividad\\Index.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACAAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-18T17:35:38.454Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Actividad\\Create.cshtml",
+              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Actividad\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Actividad\\Create.cshtml",
+              "RelativeToolTip": "ProgramacionV\\Views\\Actividad\\Create.cshtml",
+              "ViewState": "AgIAABkBAAAAAAAAAAAmwCoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-18T17:35:16.741Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UsuarioController.cs",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\UsuarioController.cs",
+              "RelativeDocumentMoniker": "ProgramacionV\\Controllers\\UsuarioController.cs",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\UsuarioController.cs",
+              "RelativeToolTip": "ProgramacionV\\Controllers\\UsuarioController.cs",
+              "ViewState": "AgIAANMAAAAAAAAAAAAmwOQAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-10T02:06:35.913Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Actividad\\Edit.cshtml",
+              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Actividad\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Actividad\\Edit.cshtml",
+              "RelativeToolTip": "ProgramacionV\\Views\\Actividad\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-18T18:01:17.598Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 7,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\MiembroGimnasio\\Index.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\MiembroGimnasio\\Index.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\MiembroGimnasio\\Index.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\MiembroGimnasio\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:06:47.558Z",
+              "Title": "ActividadController.cs",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\ActividadController.cs",
+              "RelativeDocumentMoniker": "ProgramacionV\\Controllers\\ActividadController.cs",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\ActividadController.cs",
+              "RelativeToolTip": "ProgramacionV\\Controllers\\ActividadController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAADgv5gAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T17:35:05.146Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 8,
               "Title": "Edit.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\MiembroGimnasio\\Edit.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\MiembroGimnasio\\Edit.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\MiembroGimnasio\\Edit.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\MiembroGimnasio\\Edit.cshtml",
-              "ViewState": "AgIAACYAAAAAAAAAAAAuwEcAAAAGAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Profesor\\Edit.cshtml",
+              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Profesor\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Profesor\\Edit.cshtml",
+              "RelativeToolTip": "ProgramacionV\\Views\\Profesor\\Edit.cshtml",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAwwCMAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:08:27.574Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\MiembroGimnasio\\Create.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\MiembroGimnasio\\Create.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\MiembroGimnasio\\Create.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\MiembroGimnasio\\Create.cshtml",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAYwEAAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:07:36.39Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAAkCAAAAAAAAAADwvxwCAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-19T00:31:40.523Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Lista.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Usuario\\Lista.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Usuario\\Lista.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Usuario\\Lista.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\Usuario\\Lista.cshtml",
-              "ViewState": "AgIAAJcAAAAAAAAAAAAAwLUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-14T07:16:04.284Z",
+              "WhenOpened": "2026-06-10T21:12:04.629Z",
               "EditorCaption": ""
             },
             {
@@ -318,7 +255,57 @@
               "RelativeToolTip": "ProgramacionV\\Views\\Usuario\\Index.cshtml",
               "ViewState": "AgIAACUBAAAAAAAAAAAAAEcBAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-10T01:53:14.828Z",
+              "WhenOpened": "2026-05-10T01:53:14.828Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "ProgramacionV\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAABwCAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T00:31:40.523Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ActividadViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Models\\ActividadViewModel.cs",
+              "RelativeDocumentMoniker": "ProgramacionV\\Models\\ActividadViewModel.cs",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Models\\ActividadViewModel.cs",
+              "RelativeToolTip": "ProgramacionV\\Models\\ActividadViewModel.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAIBHwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T17:34:49.499Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Lista.cshtml",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Usuario\\Lista.cshtml",
+              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Usuario\\Lista.cshtml",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Usuario\\Lista.cshtml",
+              "RelativeToolTip": "ProgramacionV\\Views\\Usuario\\Lista.cshtml",
+              "ViewState": "AgIAAJcAAAAAAAAAAAAAwLUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T07:16:04.284Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Profesor\\Create.cshtml",
+              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Profesor\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Profesor\\Create.cshtml",
+              "RelativeToolTip": "ProgramacionV\\Views\\Profesor\\Create.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAIwBcAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-10T21:11:38.807Z",
               "EditorCaption": ""
             },
             {
@@ -331,7 +318,19 @@
               "RelativeToolTip": "ProgramacionV\\Views\\Usuario\\Edit.cshtml",
               "ViewState": "AgIAACgAAAAAAAAAAAAAADgAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-14T15:38:45.628Z",
+              "WhenOpened": "2026-06-14T15:38:45.628Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\MiembroGimnasio\\Create.cshtml",
+              "RelativeDocumentMoniker": "ProgramacionV\\Views\\MiembroGimnasio\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\MiembroGimnasio\\Create.cshtml",
+              "RelativeToolTip": "ProgramacionV\\Views\\MiembroGimnasio\\Create.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAYwEAAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-10T21:07:36.39Z",
               "EditorCaption": ""
             },
             {
@@ -344,8 +343,7 @@
               "RelativeToolTip": "ProgramacionV\\Views\\Usuario\\Create.cshtml",
               "ViewState": "AgIAADcAAAAAAAAAAAAkwEgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-18T23:51:11.899Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-18T23:51:11.899Z"
             },
             {
               "$type": "Document",
@@ -355,79 +353,13 @@
               "RelativeDocumentMoniker": "ProgramacionV\\Views\\Profesor\\Index.cshtml",
               "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Profesor\\Index.cshtml",
               "RelativeToolTip": "ProgramacionV\\Views\\Profesor\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAA/AAAAAAAAAA==",
+              "ViewState": "AgIAACgAAAAAAAAAAABRwA4AAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:11:07.275Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-10T21:11:07.275Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 16,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Profesor\\Edit.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Profesor\\Edit.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Profesor\\Edit.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\Profesor\\Edit.cshtml",
-              "ViewState": "AgIAAEUAAAAAAAAAAAAQwF8AAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:12:04.629Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Profesor\\Create.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Profesor\\Create.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Profesor\\Create.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\Profesor\\Create.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:11:38.807Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Actividad\\Index.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Actividad\\Index.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Actividad\\Index.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\Actividad\\Index.cshtml",
-              "ViewState": "AgIAACgAAAAAAAAAAAAAADYAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:12:47.976Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Actividad\\Create.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Actividad\\Create.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Actividad\\Create.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\Actividad\\Create.cshtml",
-              "ViewState": "AgIAAHAAAAAAAAAAAAAAwI4AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:13:14.604Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Actividad\\Edit.cshtml",
-              "RelativeDocumentMoniker": "ProgramacionV\\Views\\Actividad\\Edit.cshtml",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Views\\Actividad\\Edit.cshtml",
-              "RelativeToolTip": "ProgramacionV\\Views\\Actividad\\Edit.cshtml",
-              "ViewState": "AgIAAGYAAAAAAAAAAAAAwIQAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-10T21:13:45.589Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
               "Title": "UsuarioViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Models\\UsuarioViewModel.cs",
               "RelativeDocumentMoniker": "ProgramacionV\\Models\\UsuarioViewModel.cs",
@@ -435,25 +367,23 @@
               "RelativeToolTip": "ProgramacionV\\Models\\UsuarioViewModel.cs",
               "ViewState": "AgIAAA4AAAAAAAAAAAA5wBQAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-10T01:32:19.96Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-10T01:32:19.96Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 17,
               "Title": "ProfesorViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Models\\ProfesorViewModel.cs",
               "RelativeDocumentMoniker": "ProgramacionV\\Models\\ProfesorViewModel.cs",
               "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Models\\ProfesorViewModel.cs",
               "RelativeToolTip": "ProgramacionV\\Models\\ProfesorViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAIBHwAgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-10T20:59:52.291Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-10T20:59:52.291Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 18,
               "Title": "MiembroGimnasioViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Models\\MiembroGimnasioViewModel.cs",
               "RelativeDocumentMoniker": "ProgramacionV\\Models\\MiembroGimnasioViewModel.cs",
@@ -461,12 +391,11 @@
               "RelativeToolTip": "ProgramacionV\\Models\\MiembroGimnasioViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-10T20:57:34.853Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-10T20:57:34.853Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 19,
               "Title": "MembresiaViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Models\\MembresiaViewModel.cs",
               "RelativeDocumentMoniker": "ProgramacionV\\Models\\MembresiaViewModel.cs",
@@ -474,12 +403,11 @@
               "RelativeToolTip": "ProgramacionV\\Models\\MembresiaViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-10T20:58:39.424Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-10T20:58:39.424Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 20,
               "Title": "InscripcionViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Models\\InscripcionViewModel.cs",
               "RelativeDocumentMoniker": "ProgramacionV\\Models\\InscripcionViewModel.cs",
@@ -487,101 +415,11 @@
               "RelativeToolTip": "ProgramacionV\\Models\\InscripcionViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABDAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-10T21:01:06.873Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-10T21:01:06.873Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "ActividadViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Models\\ActividadViewModel.cs",
-              "RelativeDocumentMoniker": "ProgramacionV\\Models\\ActividadViewModel.cs",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Models\\ActividadViewModel.cs",
-              "RelativeToolTip": "ProgramacionV\\Models\\ActividadViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA7AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-10T21:00:30.383Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "UsuarioController.cs",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\UsuarioController.cs",
-              "RelativeDocumentMoniker": "ProgramacionV\\Controllers\\UsuarioController.cs",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\UsuarioController.cs",
-              "RelativeToolTip": "ProgramacionV\\Controllers\\UsuarioController.cs",
-              "ViewState": "AgIAAGABAAAAAAAAAAAAAKMBAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-10T02:06:35.913Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "ProfesorController.cs",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\ProfesorController.cs",
-              "RelativeDocumentMoniker": "ProgramacionV\\Controllers\\ProfesorController.cs",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\ProfesorController.cs",
-              "RelativeToolTip": "ProgramacionV\\Controllers\\ProfesorController.cs",
-              "ViewState": "AgIAAFUAAAAAAAAAAAAAwHMAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-10T21:03:32.859Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "MembresiaController.cs",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\MembresiaController.cs",
-              "RelativeDocumentMoniker": "ProgramacionV\\Controllers\\MembresiaController.cs",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\MembresiaController.cs",
-              "RelativeToolTip": "ProgramacionV\\Controllers\\MembresiaController.cs",
-              "ViewState": "AgIAAIUAAAAAAAAAAAAuwKYAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-10T21:02:50.965Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "MiembroGimnasioController.cs",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\MiembroGimnasioController.cs",
-              "RelativeDocumentMoniker": "ProgramacionV\\Controllers\\MiembroGimnasioController.cs",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\MiembroGimnasioController.cs",
-              "RelativeToolTip": "ProgramacionV\\Controllers\\MiembroGimnasioController.cs",
-              "ViewState": "AgIAAOIAAAAAAAAAAAAuwAMBAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-10T21:02:10.211Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "ActividadController.cs",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\ActividadController.cs",
-              "RelativeDocumentMoniker": "ProgramacionV\\Controllers\\ActividadController.cs",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Controllers\\ActividadController.cs",
-              "RelativeToolTip": "ProgramacionV\\Controllers\\ActividadController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAA9AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-10T21:04:11.708Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 32,
-              "Title": "ProgramacionV.csproj",
-              "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\ProgramacionV.csproj",
-              "RelativeDocumentMoniker": "ProgramacionV\\ProgramacionV.csproj",
-              "ToolTip": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\ProgramacionV.csproj",
-              "RelativeToolTip": "ProgramacionV\\ProgramacionV.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-06-11T13:24:12.583Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 21,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\Program.cs",
               "RelativeDocumentMoniker": "ProgramacionV\\Program.cs",
@@ -593,7 +431,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 22,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\Camila\\source\\repos\\ProgramacionV\\ProgramacionV\\appsettings.json",
               "RelativeDocumentMoniker": "ProgramacionV\\appsettings.json",
